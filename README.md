@@ -2,7 +2,7 @@
 
 《三国：谋定天下》（国服）全赛季武将战法资料库，单文件 HTML，无外部依赖，双击即可打开。
 
-**在线访问**：https://<username>.github.io/sanguo-mouding-tianxia/
+**在线访问**：https://fengyinging.github.io/sanguo-mouding-tianxia/
 
 ## 收录范围
 
