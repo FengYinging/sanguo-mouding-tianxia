@@ -1,0 +1,1730 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>三国：谋定天下 · 武将战法库（S1—S18 全收录）</title>
+<style>
+  :root{
+    --ink:#1c1a17;
+    --ink2:#4b453c;
+    --ink3:#8d8477;
+    --paper:#f5f1e8;
+    --paper2:#efeadf;
+    --card:#fffdf7;
+    --line:#ddd4c3;
+    --line2:#ebe4d5;
+    --red:#a8352c;
+    --red-soft:#f3e4e0;
+    --gold:#a8874e;
+    --gold-soft:#f2ead8;
+    --wei:#2f5a83;
+    --shu:#2f7355;
+    --wu:#a8442f;
+    --qun:#8a6b2e;
+    --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong",SimSun,serif;
+    --sans:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--sans);
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  /* 宣纸颗粒 */
+  body::before{
+    content:"";
+    position:fixed;inset:0;z-index:0;pointer-events:none;
+    opacity:.5;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
+  }
+
+  /* ============ HERO ============ */
+  .hero{
+    position:relative;
+    padding:96px 24px 56px;
+    text-align:center;
+    background:
+      radial-gradient(ellipse 70% 60% at 50% -10%, #fffdf6 0%, rgba(255,253,246,0) 70%),
+      linear-gradient(180deg,#faf7f0 0%, var(--paper) 100%);
+    border-bottom:1px solid var(--line);
+    overflow:hidden;
+  }
+  .hero::after{
+    content:"";
+    position:absolute;left:0;right:0;bottom:0;height:1px;
+    background:linear-gradient(90deg,transparent,var(--gold),transparent);
+    opacity:.5;
+  }
+  .vmark{
+    position:absolute;top:60px;writing-mode:vertical-rl;
+    font-family:var(--serif);font-size:12px;letter-spacing:.5em;
+    color:var(--ink3);opacity:.45;user-select:none;
+  }
+  .vmark.l{left:max(24px,6vw)}
+  .vmark.r{right:max(24px,6vw)}
+
+  .seal{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:54px;height:54px;margin-bottom:26px;
+    background:linear-gradient(145deg,#b23d33,#8f2a22);
+    color:#fff5ec;font-family:var(--serif);font-size:26px;font-weight:700;
+    border-radius:4px;
+    box-shadow:0 6px 18px rgba(140,40,32,.28), inset 0 0 0 2px rgba(255,255,255,.18);
+    transform:rotate(-3deg);
+    letter-spacing:0;
+  }
+  .kicker{
+    font-size:12px;letter-spacing:.34em;color:var(--ink3);
+    text-transform:uppercase;margin-bottom:18px;
+  }
+  .hero h1{
+    font-family:var(--serif);
+    font-size:clamp(38px,7.4vw,80px);
+    font-weight:700;letter-spacing:.06em;line-height:1.25;
+    color:var(--ink);
+  }
+  .hero h1 .sep{color:var(--red);font-weight:400;padding:0 .1em}
+  .hero h2{
+    font-family:var(--serif);
+    font-size:clamp(15px,2.2vw,21px);
+    font-weight:400;letter-spacing:.42em;
+    color:var(--ink2);
+    margin-top:22px;
+    padding-left:.42em;
+  }
+  .lede{
+    max-width:620px;margin:26px auto 0;
+    font-size:14px;color:var(--ink3);line-height:2;
+  }
+
+  .stats{
+    display:flex;justify-content:center;gap:0;
+    margin-top:44px;flex-wrap:wrap;
+  }
+  .stat{
+    padding:0 clamp(20px,4vw,48px);
+    position:relative;
+  }
+  .stat + .stat::before{
+    content:"";position:absolute;left:0;top:50%;transform:translateY(-50%);
+    width:1px;height:36px;background:var(--line);
+  }
+  .stat b{
+    display:block;font-family:var(--serif);font-size:clamp(26px,4vw,38px);
+    font-weight:700;color:var(--red);line-height:1.2;
+  }
+  .stat span{
+    display:block;font-size:11px;letter-spacing:.22em;color:var(--ink3);margin-top:6px;
+  }
+
+  /* ============ TOOLBAR ============ */
+  .toolbar-wrap{
+    position:sticky;top:0;z-index:50;
+    background:rgba(245,241,232,.92);
+    backdrop-filter:blur(12px);
+    -webkit-backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  .toolbar{
+    max-width:1120px;margin:0 auto;padding:12px 24px;
+    display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+  }
+  .search{
+    position:relative;flex:1 1 220px;min-width:180px;
+  }
+  .search input{
+    width:100%;padding:9px 14px 9px 36px;
+    background:var(--card);border:1px solid var(--line);border-radius:999px;
+    font-family:var(--sans);font-size:13px;color:var(--ink);
+    outline:none;transition:.2s;
+  }
+  .search input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(168,135,78,.12)}
+  .search input::placeholder{color:#b3aa9b}
+  .search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:14px;height:14px;stroke:var(--ink3)}
+
+  .filters{display:flex;gap:6px;flex-wrap:wrap}
+  .fbtn{
+    padding:7px 14px;border-radius:999px;cursor:pointer;
+    border:1px solid var(--line);background:transparent;
+    font-family:var(--sans);font-size:12.5px;color:var(--ink2);
+    transition:.18s;white-space:nowrap;
+  }
+  .fbtn:hover{border-color:var(--ink3)}
+  .fbtn.on{background:var(--ink);color:#f7f3ea;border-color:var(--ink)}
+  .fbtn .dot{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:6px;vertical-align:1px}
+
+  .jump{
+    max-width:1120px;margin:0 auto;padding:0 24px 10px;
+    display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;
+  }
+  .jump::-webkit-scrollbar{display:none}
+  .jump a{
+    flex:0 0 auto;padding:4px 9px;border-radius:5px;
+    font-family:var(--serif);font-size:11.5px;letter-spacing:.04em;
+    color:var(--ink3);text-decoration:none;transition:.15s;
+  }
+  .jump a:hover{background:var(--paper2);color:var(--red)}
+
+  /* ============ CHART ============ */
+  .chart-sec{
+    max-width:1120px;margin:0 auto;padding:52px 24px 20px;
+  }
+  .sec-head{
+    display:flex;align-items:baseline;gap:14px;margin-bottom:26px;
+    border-bottom:1px solid var(--line);padding-bottom:12px;
+    flex-wrap:wrap;
+  }
+  .sec-head h3{
+    font-family:var(--serif);font-size:19px;font-weight:700;letter-spacing:.1em;
+    flex:0 0 auto;white-space:nowrap;
+  }
+  .sec-head p{font-size:12px;color:var(--ink3);letter-spacing:.05em}
+
+  .chart{display:grid;gap:7px}
+  .crow{
+    display:grid;grid-template-columns:46px 1fr 46px;
+    align-items:center;gap:12px;
+  }
+  .clabel{
+    font-family:var(--serif);font-size:11.5px;color:var(--ink3);
+    text-align:right;letter-spacing:.04em;
+  }
+  .ctrack{height:13px;background:var(--paper2);border-radius:2px;overflow:hidden;display:flex}
+  .ctrack i{display:block;height:100%}
+  .cgen{background:linear-gradient(90deg,#b8463b,#a8352c)}
+  .ctac{background:linear-gradient(90deg,#bda06a,#a8874e)}
+  .cnum{font-size:11px;color:var(--ink3);font-variant-numeric:tabular-nums}
+  .legend{
+    display:flex;gap:20px;margin-top:16px;font-size:11.5px;color:var(--ink3);
+  }
+  .legend span{display:flex;align-items:center;gap:7px}
+  .legend i{width:16px;height:8px;border-radius:1px;display:block}
+
+  /* ============ TIMELINE ============ */
+  .timeline{
+    max-width:1120px;margin:0 auto;padding:26px 24px 80px;
+    position:relative;
+  }
+  .season{
+    position:relative;
+    padding:0 0 22px 92px;
+  }
+  .season::before{
+    content:"";position:absolute;left:27px;top:52px;bottom:-22px;width:1px;
+    background:linear-gradient(180deg,var(--line),var(--line2));
+  }
+  .season:last-child::before{display:none}
+
+  .badge{
+    position:absolute;left:0;top:22px;
+    width:56px;height:56px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--serif);font-size:14px;font-weight:700;letter-spacing:.02em;
+    color:var(--ink2);
+    background:var(--card);
+    border:1px solid var(--line);
+    box-shadow:0 2px 10px rgba(28,26,23,.05);
+    z-index:2;
+  }
+  .season.now .badge{
+    background:linear-gradient(145deg,#b23d33,#8f2a22);
+    color:#fff5ec;border-color:transparent;
+    box-shadow:0 6px 16px rgba(140,40,32,.25);
+  }
+
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:6px;
+    padding:24px 28px 22px;
+    box-shadow:0 1px 2px rgba(28,26,23,.03),0 10px 30px -18px rgba(28,26,23,.18);
+    transition:.25s ease;
+  }
+  .card:hover{
+    box-shadow:0 1px 2px rgba(28,26,23,.04),0 16px 40px -20px rgba(28,26,23,.26);
+    transform:translateY(-2px);
+  }
+  .chead{
+    display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;
+    padding-bottom:14px;margin-bottom:16px;
+    border-bottom:1px dashed var(--line);
+  }
+  .chead h4{
+    font-family:var(--serif);font-size:23px;font-weight:700;letter-spacing:.08em;
+  }
+  .chead .alias{font-size:12px;color:var(--ink3);letter-spacing:.08em}
+  .chead .date{
+    margin-left:auto;font-size:11.5px;color:var(--ink3);
+    letter-spacing:.12em;font-variant-numeric:tabular-nums;
+  }
+  .tag{
+    display:inline-block;padding:1px 7px;border-radius:3px;
+    font-size:10px;letter-spacing:.1em;
+    background:var(--red-soft);color:var(--red);border:1px solid rgba(168,53,44,.18);
+  }
+  .tag.gold{background:var(--gold-soft);color:#8a6b2e;border-color:rgba(168,135,78,.28)}
+
+  .note{
+    font-size:12px;color:var(--ink3);line-height:1.9;
+    padding:10px 14px;margin-bottom:14px;
+    background:rgba(239,234,223,.6);
+    border-left:2px solid var(--gold);border-radius:0 3px 3px 0;
+  }
+
+  .block + .block{margin-top:14px}
+  .bhead{
+    display:flex;align-items:center;gap:9px;margin-bottom:10px;
+  }
+  .bhead b{
+    font-size:12px;letter-spacing:.16em;color:var(--ink2);font-weight:600;
+  }
+  .bhead em{
+    font-style:normal;font-family:var(--serif);
+    font-size:11px;color:#fff;background:var(--ink3);
+    min-width:18px;height:18px;line-height:18px;text-align:center;
+    border-radius:9px;padding:0 5px;
+  }
+  .bhead .ln{flex:1;height:1px;background:var(--line2)}
+
+  .chips{display:flex;flex-wrap:wrap;gap:7px}
+  .block.hidden{display:none}
+  .chip.extra{display:none}
+  .chips.expanded .chip.extra{display:inline-flex}
+  .more-btn{
+    display:inline-flex;align-items:center;gap:4px;
+    margin-top:11px;padding:4px 13px;border-radius:999px;
+    border:1px dashed var(--line);background:transparent;
+    font-family:var(--sans);font-size:11.5px;letter-spacing:.04em;
+    color:var(--ink3);cursor:pointer;transition:.18s;
+  }
+  .more-btn:hover{border-color:var(--gold);color:var(--gold);background:var(--gold-soft)}
+  .chips.expanded ~ .more-btn{display:none}
+  .chip{
+    position:relative;
+    display:inline-flex;align-items:center;gap:6px;
+    padding:6px 12px 6px 10px;
+    background:#fff;
+    border:1px solid var(--line2);
+    border-radius:4px;
+    font-size:13px;color:var(--ink);
+    letter-spacing:.02em;
+    transition:.18s ease;
+    cursor:pointer;
+  }
+  .chip::before{
+    content:"";width:3px;height:13px;border-radius:1px;
+    background:var(--c,var(--ink3));flex:0 0 auto;
+  }
+  .chip:hover{border-color:var(--c,var(--ink3));transform:translateY(-1px)}
+  .chip.hit{
+    border-color:var(--red);
+    background:var(--red-soft);
+    box-shadow:0 0 0 1px rgba(168,53,44,.25);
+  }
+  .chip.hidden{display:none}
+  .chip.dim{opacity:.26;filter:saturate(.2)}
+  .chip .fv{
+    font-size:10px;color:#fff;background:var(--c,var(--ink3));
+    padding:0 4px;border-radius:2px;line-height:1.5;opacity:.85;
+  }
+  .chip .arr{
+    font-size:9px;color:#c3bbad;transition:.18s;margin-left:-1px;
+  }
+  .chip:hover .arr{color:var(--ink2);transform:translateX(1px)}
+
+  .chip.tactic{
+    --c:var(--gold);
+    background:var(--gold-soft);
+    border-color:rgba(168,135,78,.22);
+    padding:5px 11px 5px 5px;
+    gap:7px;
+  }
+  .chip.tactic::before{display:none}
+  .chip.tactic .tlabel{font-size:9.5px;padding:2px 6px;border-radius:2px;letter-spacing:.06em}
+
+  .season.hidden{display:none}
+
+  .empty{
+    text-align:center;padding:80px 20px;color:var(--ink3);
+    font-family:var(--serif);font-size:15px;letter-spacing:.1em;
+  }
+
+  /* ============ FOOTER ============ */
+  footer{
+    border-top:1px solid var(--line);
+    background:linear-gradient(180deg,var(--paper),#f0ebdf);
+    padding:52px 24px 64px;
+  }
+  .fwrap{max-width:820px;margin:0 auto}
+  .fwrap h5{
+    font-family:var(--serif);font-size:13px;letter-spacing:.24em;
+    color:var(--ink2);margin-bottom:16px;
+  }
+  .fwrap p{font-size:12.5px;color:var(--ink3);line-height:2.05;margin-bottom:10px}
+  .fwrap .rule{height:1px;background:var(--line);margin:26px 0}
+  .sig{
+    margin-top:34px;text-align:center;
+    font-family:var(--serif);font-size:11px;letter-spacing:.3em;color:#b3aa9b;
+  }
+
+  /* ============ 详情弹层 ============ */
+  .modal{
+    position:fixed;inset:0;z-index:200;
+    display:flex;align-items:center;justify-content:center;
+    padding:24px;
+    opacity:0;pointer-events:none;transition:opacity .22s ease;
+  }
+  .modal.open{opacity:1;pointer-events:auto}
+  .modal-mask{
+    position:absolute;inset:0;
+    background:rgba(28,26,23,.46);
+    backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
+  }
+  .mbox{
+    position:relative;
+    width:100%;max-width:540px;max-height:88vh;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:8px;
+    box-shadow:0 30px 80px -20px rgba(28,26,23,.45);
+    display:flex;flex-direction:column;
+    transform:translateY(14px) scale(.985);
+    transition:transform .24s cubic-bezier(.2,.8,.3,1);
+    overflow:hidden;
+  }
+  .modal.open .mbox{transform:none}
+
+  .mhead{
+    padding:22px 56px 18px 26px;
+    border-bottom:1px solid var(--line2);
+    position:relative;
+    background:linear-gradient(180deg,#fffdf8,#fdfaf3);
+  }
+  .mhead .nm{
+    font-family:var(--serif);font-size:26px;font-weight:700;letter-spacing:.04em;
+    line-height:1.3;
+  }
+  .mhead .meta{
+    display:flex;gap:7px;align-items:center;margin-top:8px;flex-wrap:wrap;
+  }
+  .mhead .meta span{
+    font-size:11px;letter-spacing:.08em;padding:2px 8px;border-radius:3px;
+    background:var(--paper2);color:var(--ink2);
+  }
+  .mhead .meta span.fc{background:var(--c,#eee);color:#fff}
+  .mclose{
+    position:absolute;right:16px;top:16px;
+    width:32px;height:32px;border-radius:50%;
+    border:1px solid var(--line);background:transparent;
+    color:var(--ink2);font-size:17px;line-height:1;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+    transition:.18s;
+  }
+  .mclose:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+  .mbody{padding:20px 26px 26px;overflow-y:auto;flex:1 1 auto;min-height:0}
+
+  .lvhead{
+    display:flex;align-items:baseline;gap:9px;
+    margin:0 0 14px;
+  }
+  .lvhead .lvn{
+    font-family:var(--serif);font-size:12px;color:var(--ink3);
+    letter-spacing:.16em;
+  }
+  .lvhead .lvnow{
+    font-family:var(--serif);font-size:27px;font-weight:700;color:var(--red);
+    line-height:1;font-variant-numeric:tabular-nums;
+  }
+  .lvhead .lvunit{font-size:11px;color:var(--ink3);margin-left:-3px}
+  .lvhead .lvrange{
+    margin-left:auto;font-size:10.5px;color:#b3aa9b;letter-spacing:.1em;
+    font-variant-numeric:tabular-nums;
+  }
+  input[type=range]{
+    -webkit-appearance:none;appearance:none;
+    display:block;width:100%;height:3px;border-radius:2px;
+    background:linear-gradient(90deg,var(--red) 0%,var(--red) var(--pct,100%),var(--line) var(--pct,100%),var(--line) 100%);
+    outline:none;cursor:pointer;margin-bottom:20px;
+  }
+  input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none;width:16px;height:16px;border-radius:50%;
+    background:#fff;border:2.5px solid var(--red);
+    box-shadow:0 1px 6px rgba(168,53,44,.35);cursor:grab;
+  }
+  input[type=range]::-moz-range-thumb{
+    width:14px;height:14px;border-radius:50%;
+    background:#fff;border:2.5px solid var(--red);cursor:grab;
+  }
+  .lvhint{
+    display:flex;justify-content:space-between;
+    font-size:10px;color:#b3aa9b;letter-spacing:.1em;
+    margin:4px 0 18px;padding-left:0;
+  }
+
+  .attrs{display:grid;gap:11px}
+  .attr{display:grid;grid-template-columns:52px 44px 1fr 44px;align-items:center;gap:9px}
+  .attr .an{font-size:12px;color:var(--ink2);letter-spacing:.08em;line-height:1.15}
+  .attr .an em{
+    display:block;font-style:normal;font-size:9px;color:#b3aa9b;
+    letter-spacing:0;line-height:1.3;font-variant-numeric:tabular-nums;
+  }
+  .attr .av{
+    font-family:var(--serif);font-size:16px;font-weight:700;text-align:right;
+    font-variant-numeric:tabular-nums;line-height:1.05;
+  }
+  .attr .av b{font-weight:inherit;font-size:inherit;font-family:inherit;letter-spacing:0}
+  .attr .av u{
+    display:block;text-decoration:none;font-size:9px;font-weight:400;
+    color:var(--red);line-height:1.2;letter-spacing:.02em;
+  }
+  .attr .abar{height:7px;background:var(--paper2);border-radius:2px;overflow:hidden;position:relative}
+  .attr .abar i{
+    display:block;height:100%;border-radius:2px;
+    background:var(--c,var(--ink3));
+    transition:width .16s ease;
+  }
+
+  .stp{display:flex;gap:3px;justify-content:flex-end}
+  .stp button{
+    width:19px;height:19px;border-radius:3px;border:1px solid var(--line);
+    background:#fff;color:var(--ink2);font-size:13px;line-height:1;cursor:pointer;padding:0;
+    display:flex;align-items:center;justify-content:center;transition:background .12s,color .12s,transform .08s;
+    font-family:var(--sans);
+    touch-action:manipulation;-webkit-user-select:none;user-select:none;
+  }
+  .stp button:hover:not(:disabled){background:var(--ink);border-color:var(--ink);color:#fff}
+  .stp button:active:not(:disabled){background:var(--ink);border-color:var(--ink);color:#fff;transform:scale(.92)}
+  .stp button:disabled{opacity:.22;cursor:default}
+
+  .ctrl{display:flex;align-items:center;gap:10px;margin-bottom:9px}
+  .ctrl .cl{font-size:11.5px;color:var(--ink3);letter-spacing:.16em;width:34px;flex:0 0 auto}
+  .ctrl .cv{
+    font-size:11px;color:var(--ink2);width:42px;text-align:right;
+    flex:0 0 auto;font-variant-numeric:tabular-nums;
+  }
+  .seg{display:flex;gap:3px;flex:1}
+  .seg button{
+    flex:1;height:23px;border-radius:3px;border:1px solid var(--line);
+    background:#fff;color:var(--ink3);font-size:11px;cursor:pointer;padding:0;
+    font-family:var(--sans);font-variant-numeric:tabular-nums;transition:.14s;
+  }
+  .seg button:hover{border-color:var(--ink3);color:var(--ink)}
+  .seg button.on{background:var(--ink);border-color:var(--ink);color:#f7f3ea}
+  .seg.gold button.on{background:var(--gold);border-color:var(--gold);color:#fff}
+
+  .ptbar{
+    display:flex;align-items:baseline;gap:8px;
+    padding:8px 12px;margin:15px 0 13px;
+    background:var(--red-soft);border-radius:4px;
+    border-left:2px solid var(--red);
+  }
+  .ptbar .ptl{font-size:11px;letter-spacing:.14em;color:var(--red)}
+  .ptbar b{
+    font-family:var(--serif);font-size:19px;line-height:1;color:var(--red);
+    font-variant-numeric:tabular-nums;
+  }
+  .ptbar .pts{font-size:10.5px;color:#b08a84;margin-left:auto;letter-spacing:.04em}
+
+  .pinline{
+    display:flex;justify-content:flex-start;align-items:center;gap:10px;
+    font-size:11px;color:var(--ink3);letter-spacing:.06em;
+    padding:9px 2px 0;margin-top:12px;border-top:1px dashed var(--line2);
+  }
+  .pinline b{color:var(--gold);font-weight:700;font-variant-numeric:tabular-nums}
+
+  .skmeta{
+    margin-left:auto;font-size:10.5px;color:var(--ink3);
+    letter-spacing:.04em;font-variant-numeric:tabular-nums;flex:0 0 auto;
+  }
+  .skmeta em{font-style:normal;color:var(--red);font-weight:700}
+
+  .rateline{
+    display:flex;align-items:baseline;gap:7px;
+    font-size:11px;letter-spacing:.14em;color:var(--ink3);
+    margin:2px 0 9px;
+  }
+  .rateline b{
+    font-family:var(--serif);font-size:16px;line-height:1;color:var(--red);
+    letter-spacing:0;font-variant-numeric:tabular-nums;
+  }
+  .rgrow{
+    font-style:normal;font-size:10px;color:var(--gold);
+    letter-spacing:.04em;font-variant-numeric:tabular-nums;
+    border-left:1px solid var(--line);padding-left:8px;margin-left:2px;
+  }
+
+  input[type=range].mini{height:2px;margin:11px 0 12px}
+  input[type=range].mini::-webkit-slider-thumb{width:12px;height:12px;border-width:2px}
+
+  .tipbox{
+    margin-top:18px;padding:10px 13px;
+    font-size:11px;line-height:1.85;color:var(--ink3);
+    background:rgba(239,234,223,.55);border-radius:4px;
+    border-left:2px solid var(--line);
+  }
+
+  .msec-title{
+    font-size:11px;letter-spacing:.24em;color:var(--ink3);
+    margin:22px 0 12px;display:flex;align-items:center;gap:10px;
+  }
+  .msec-title::after{content:"";flex:1;height:1px;background:var(--line2)}
+
+  .skillbox{
+    background:var(--paper2);
+    border-radius:5px;padding:16px 18px;
+    border-left:2px solid var(--gold);
+  }
+  .skillbox .sh{display:flex;align-items:center;gap:9px;margin-bottom:9px;flex-wrap:wrap}
+  .skillbox .sh b{font-family:var(--serif);font-size:17px;letter-spacing:.04em}
+  .skillbox .sd{font-size:12.5px;color:var(--ink2);line-height:1.95}
+
+  .tlabel{
+    display:inline-block;font-size:10px;letter-spacing:.1em;
+    padding:1px 7px;border-radius:3px;color:#fff;
+    background:var(--tc,#8d8477);flex:0 0 auto;
+  }
+
+  .nodata{
+    font-size:12px;color:var(--ink3);line-height:1.9;
+    padding:14px 16px;background:var(--paper2);border-radius:5px;
+    border-left:2px solid var(--line);
+  }
+
+  .mfoot{
+    padding:14px 26px;border-top:1px solid var(--line2);
+    display:flex;justify-content:space-between;align-items:center;
+    font-size:10.5px;color:#b3aa9b;letter-spacing:.1em;
+    background:#fdfaf3;
+  }
+  .mfoot .navbtns{display:flex;gap:6px}
+  .mfoot button{
+    border:1px solid var(--line);background:transparent;color:var(--ink2);
+    font-size:11px;padding:4px 10px;border-radius:3px;cursor:pointer;transition:.16s;
+  }
+  .mfoot button:hover:not(:disabled){background:var(--ink);color:#fff;border-color:var(--ink)}
+  .mfoot button:disabled{opacity:.3;cursor:default}
+
+  @media (max-width:520px){
+    .modal{padding:0;align-items:flex-end}
+    .mbox{max-width:none;max-height:92vh;border-radius:10px 10px 0 0;transform:translateY(30px)}
+    .mhead{padding:18px 52px 14px 18px}
+    .mhead .nm{font-size:22px}
+    .mbody{padding:16px 18px 22px}
+    .attr{grid-template-columns:48px 42px 1fr 46px;gap:7px}
+    .attr .an{font-size:11px}
+    .attr .an em{font-size:8.5px}
+    .attr .av{font-size:15px}
+    .stp button{width:21px;height:21px;font-size:14px}
+    .ctrl .cl{width:30px;font-size:10.5px}
+    .ctrl .cv{width:38px}
+    .seg button{height:27px}
+    .ptbar b{font-size:17px}
+    .ptbar .pts{font-size:9.5px}
+    .mfoot{padding:12px 18px;justify-content:flex-end}
+    .mfoot > span{display:none}
+  }
+
+  /* ============ 回顶 ============ */
+  .totop{
+    position:fixed;right:22px;bottom:22px;z-index:60;
+    width:42px;height:42px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    background:rgba(28,26,23,.86);color:#f5f1e8;
+    border:none;cursor:pointer;font-size:16px;
+    opacity:0;pointer-events:none;transition:.25s;
+    box-shadow:0 6px 20px rgba(28,26,23,.25);
+  }
+  .totop.show{opacity:1;pointer-events:auto}
+  .totop:hover{background:var(--red)}
+
+  @media (max-width:720px){
+    .hero{padding:64px 20px 40px}
+    .vmark{display:none}
+    .stats{margin-top:32px}
+    .stat{padding:0 13px}
+    .stat b{font-size:25px}
+    .stat span{font-size:10px;letter-spacing:.14em}
+    .toolbar{padding:10px 16px;gap:10px}
+    .jump{display:none}
+    .chart-sec{padding:32px 16px 12px}
+    .sec-head{gap:6px;margin-bottom:20px}
+    .sec-head h3{font-size:17px}
+    .sec-head p{font-size:11px;line-height:1.7}
+    .crow{grid-template-columns:34px 1fr 38px;gap:8px}
+    .cnum{font-size:10px}
+    .timeline{padding:18px 16px 60px}
+    .season{padding-left:0;padding-bottom:18px}
+    .season::before{display:none}
+    .badge{
+      position:static;width:auto;height:auto;border-radius:3px;
+      display:inline-flex;padding:2px 8px;font-size:11px;
+      margin-bottom:8px;box-shadow:none;
+      background:var(--paper2);border:none;
+    }
+    .season.now .badge{background:var(--red);color:#fff}
+    .card{padding:18px 16px 16px}
+    .chead{gap:8px}
+    .chead h4{font-size:19px}
+    .chead .alias{font-size:11px}
+    .chead .date{margin-left:0;width:100%;margin-top:2px}
+    .chip{font-size:12.5px;padding:5px 10px 5px 9px}
+    .chip.tactic{font-size:12px;padding:4px 9px 4px 4px;gap:5px}
+    .chip.tactic .tlabel{font-size:9px;padding:2px 5px;letter-spacing:0}
+    .more-btn{padding:6px 15px;font-size:12px}
+    .note{font-size:11.5px;padding:9px 11px}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="vmark l">魏 · 蜀 · 吴 · 群</div>
+  <div class="vmark r">谋 定 天 下</div>
+
+  <div class="seal">谋</div>
+  <p class="kicker">S1 — S18 · Complete Database</p>
+  <h1>三国<span class="sep">：</span>谋定天下</h1>
+  <h2>武将战法总库</h2>
+  <p class="lede">
+    从 2024 年 6 月公测的「讨董」，到 2026 年 11 月的「乾坤弈境」，
+    十八个赛季、一百余位武将、一百三十三个战法，连同四维成长与养成数据，全部收进这一页。<br>
+    <span style="color:#a8352c">点击任意武将或战法，可调等级 / 红度 / 品阶，面板与战法数值实时变化。</span>
+  </p>
+
+  <div class="stats">
+    <div class="stat"><b>18</b><span>赛季</span></div>
+    <div class="stat"><b>101</b><span>武将收录</span></div>
+    <div class="stat"><b>133</b><span>战法收录</span></div>
+    <div class="stat"><b>29</b><span>个月</span></div>
+  </div>
+</header>
+
+<div class="toolbar-wrap">
+  <div class="toolbar">
+    <div class="search">
+      <svg fill="none" stroke-linecap="round" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="q" placeholder="搜索武将或战法，如「陆逊」「空城计」" type="text">
+    </div>
+    <div class="filters" id="filters">
+      <button class="fbtn on" data-f="all">全部</button>
+      <button class="fbtn" data-f="魏"><span class="dot" style="background:#2f5a83"></span>魏</button>
+      <button class="fbtn" data-f="蜀"><span class="dot" style="background:#2f7355"></span>蜀</button>
+      <button class="fbtn" data-f="吴"><span class="dot" style="background:#a8442f"></span>吴</button>
+      <button class="fbtn" data-f="群"><span class="dot" style="background:#8a6b2e"></span>群</button>
+    </div>
+  </div>
+  <div class="jump" id="jump"></div>
+</div>
+
+<section class="chart-sec">
+  <div class="sec-head">
+    <h3>各赛季收录量</h3>
+    <p>每赛季收录的武将 / 战法数量（S1 初始池基数过大，未纳入对比）</p>
+  </div>
+  <div class="chart" id="chart"></div>
+  <div class="legend">
+    <span><i class="cgen"></i>武将</span>
+    <span><i class="ctac"></i>战法</span>
+  </div>
+</section>
+
+<main class="timeline" id="timeline"></main>
+
+<footer>
+  <div class="fwrap">
+    <h5>数 据 说 明</h5>
+    <p>本页为《三国：谋定天下》国服全赛季资料库，收录 S1—S18 全部 101 位武将、133 个战法，并附四维面板与养成模拟。</p>
+    <p>1. 赛季序号与剧本名称依据官方赛季更新公告、赛季专题页及版本前瞻整理；时间为该赛季「先锋批次／第一批次服务器」的开服时间，不同批次服务器通常相差 1—4 周。</p>
+    <p>2. S1「初始池」收录开服初始橙将池（按阵营列举，部分）与初始战法池 77 个（按类型排序）；S2—S18 收录该赛季新增的武将与战法。</p>
+    <p>3. 名单以官方更新公告中的「新增武将及战法」条目为准。S2 的 10 个战法、S3 的 6 个战法是早期大版本的一次性投放，此后逐渐稳定为每赛季 2—3 将、2—3 法。</p>
+    <p>4. 带「神韬驭势」「神略冠世」等前缀的武将，为同名武将的年度／周年 SP 版本，与本体分属不同卡池，故单独收录。</p>
+    <p>5. 武将详情中的兵种、初始四维与成长值来自官方武将图鉴及赛季数值爆料；等级属性按「初始值 + 成长 ×（等级 − 1）」线性计算，与实际面板可能存在 ±1 的取整差异。战法类型分指挥 / 主动 / 被动 / 追击四类，与游戏内标签一致。</p>
+    <p>6. 养成规则：武将达到 10 / 20 / 30 / 40 / 50 级各获得 10 点自由属性点，每 1 红再获得 10 点，满级满红共 100 点；品阶每 +1 品，造成伤害 +1%、受到伤害 −1%，并令自带战法提升 1 红（满品 5 品）。战法 1—10 级按描述中「A→B」的区间线性提升，每 1 红额外提升约 3% 效果数值（满红 +15%）。</p>
+    <p>7. 战法发动率按等级从「1 级值」线性提升到「10 级值」，并随品阶 / 红度按每级约 +3% 提高，上限 100%。指挥与被动战法多为 100% 固定；少数主动 / 追击战法会随等级成长，如火烧连营 33%→60%、势如破竹 27.5%→50%、鹰视狼顾 55%→100%。</p>
+    <div class="rule"></div>
+    <p>收录口径：只收武将本体与战法，不含英雄话本武将、举荐武将、演义神将、战法影本／衍义、兵种与韬略。</p>
+    <div class="sig">— 谋 定 而 后 动 —</div>
+  </div>
+</footer>
+
+<button aria-label="回到顶部" class="totop" id="totop">↑</button>
+
+<div aria-hidden="true" class="modal" id="modal">
+  <div class="modal-mask" data-close></div>
+  <div aria-modal="true" class="mbox" id="mbox" role="dialog"></div>
+</div>
+
+<script>
+const C = {魏:'var(--wei)',蜀:'var(--shu)',吴:'var(--wu)',群:'var(--qun)'};
+const TYPE_COLOR = {'指挥':'#3d6d9b','主动':'#a8352c','被动':'#6f6659','追击':'#b07b2e'};
+const ATTR = [
+  {k:'wu',  n:'武力', c:'#a8352c'},
+  {k:'zhi', n:'智力', c:'#3d6d9b'},
+  {k:'tong',n:'统率', c:'#2f7355'},
+  {k:'xian',n:'先攻', c:'#b07b2e'}
+];
+
+/* 武将详表：n 名称 / a 兵种 / b 初始四维[w,z,t,x] / g 成长[w,z,t,x] / s 自带战法 / st 类型 / sd 描述 */
+const GEN_DB = {
+  "曹操":{a:"盾兵",b:[76,102,107,53],g:[1.3,2.3,2.52,1.79],s:"乱世奸雄",st:"指挥",sd:"战斗开始时，使我军全体受到伤害降低7%-7.7%(受智力影响)，获得3%-3.3%倒戈和攻心(受智力影响)。我军统率最高单体，每次受到伤害后，有15%-16.6%概率恢复自身兵力(治疗率20%-22.2%，受智力和统率影响)",rg:100,rm:100},
+  "郭嘉":{a:"弓兵",b:[36,118,92,53],g:[0.21,2.74,1.7,1.81],s:"算无遗策",st:"指挥",sd:"战斗开始时，提升自身及智力最高友军3%-3.3%主动战法发动率。自身成功发动主动战法后，有30%-33.3%概率额外再发动一次(准备战法不需要再次准备)",rg:100,rm:100},
+  "荀彧":{a:"弓兵",b:[37,120,78,57],g:[0.19,2.7,1.6,1.65],s:"建计举人",st:"指挥",sd:"我军全体奇谋和看破提升7.5%-8.3%(受智力影响)。自身造成的恢复效果有17.5%-19.4%概率(受奇谋影响)触发双倍恢复效果",rg:100,rm:100},
+  "夏侯渊":{a:"骑兵",b:[107,59,101,94],g:[2.4,0.75,1.74,2.81],s:"神速奔袭",st:"被动",sd:"每个回合行动时自身武力值提升，提升值为先攻值的20%-22.2%，持续1回合。若自身在先攻判定时处于首位，则获得1回合神速效果：造成伤害和会心几率提升12.5%-13.8%",rg:100,rm:100},
+  "张郃":{a:"枪兵",b:[104,81,101,67],g:[2.59,0.77,1.91,1.93],s:"大破街亭",st:"主动",sd:"提升自身2.5%-2.7%破甲，持续到战斗结束，可叠加4次。然后对敌军随机两人造成110%-122.2%兵刃伤害，并有65%概率施加缴械，持续1回合，若目标已持有缴械状态，则该次伤害提升30%",rg:60,rm:60},
+  "徐晃":{a:"盾兵",b:[105,79,106,75],g:[2.58,0.88,1.75,2.12],s:"长驱直入",st:"主动",sd:"对敌军随机单体造成175%-194.4%兵刃伤害，并施加技穷，持续1回合，若目标已持有技穷状态或是敌军兵力最低单体，则该次伤害值提升30%",rg:60,rm:60},
+  "于禁":{a:"盾兵",b:[88,70,102,44],g:[1.5,0.79,2.05,1.5],s:"持军毅重",st:"被动",sd:"自身统率提升15-16.6点，每回合首次受到伤害后使敌军随机两人受到伤害提升4%-4.4%(受统率影响)，并有30%-33.3%概率使攻击者缴械，持续2回合",rg:100,rm:100},
+  "程昱":{a:"弓兵",b:[47,111,84,73],g:[0.57,2.46,1.73,2.24],s:"勇冠贲育",st:"主动",sd:"对敌军随机单体造成180%-200%谋略伤害，若目标为前排则额外使目标产生逃兵(受智力影响)",rg:60,rm:60},
+  "曹仁":{a:"盾兵",b:[81,79,113,44],g:[1.35,1.53,2.35,1.55],s:"固镇襄樊",st:"指挥",sd:"奇数回合自身受到来自后排的伤害降低15%-16.6%(受统率影响)，来自前排的伤害降低7.5%-8.3%(受统率影响)。偶数回合开始时有37.5%-41.6%概率对敌军随机两人施加技穷，持续1回合，每个目标的概率独立判定",rg:100,rm:100},
+  "典韦":{a:"枪兵",b:[120,42,114,65],g:[2.78,0.37,1.75,2.3],s:"古之恶来",st:"被动",sd:"自身反击率提升30%-33.3%，自身受到伤害后提升自身10%-11.1%反击伤害和10-11.1点统率，持续2回合，可叠加5次",rg:100,rm:100},
+  "许褚":{a:"枪兵",b:[114,45,95,69],g:[2.75,0.43,1.64,2.6],s:"裸衣血战",st:"被动",sd:"战斗开始时，自身先攻和武力提升10-11.1点，连击率提升50%-55.5%，统率降低15点",rg:100,rm:100},
+  "刘备":{a:"盾兵",b:[80,94,109,53],g:[1.43,2.31,2.12,1.72],s:"携民渡江",st:"指挥",sd:"战斗开始时，提升我军全体9点统率(受智力影响)，每回合结束时，恢复我军全体兵力(治疗率50%，受智力影响)，然后驱散我军兵力最低单体1种负面状态并对其额外进行1次恢复(治疗率45%，受智力影响)",rg:100,rm:100},
+  "关羽":{a:"骑兵",b:[120,86,104,79],g:[2.75,1.35,2.13,2.43],s:"威震华夏",st:"主动",sd:"提升自身4%主动战法发动率，每有1个带有畏惧状态的敌军额外提升3%，持续2回合。然后对敌军全体造成80%兵刃伤害，若目标持有控制状态，则使目标产生逃兵(受武力影响)",rg:45,rm:45},
+  "张飞":{a:"枪兵",b:[121,65,99,79],g:[2.78,1.04,1.84,2.29],s:"万人之敌",st:"主动",sd:"对敌军全体造成70%兵刃伤害，并对持有畏惧状态的敌人30%概率造成震慑，持续1回合。未持有畏惧的敌人施加畏惧，持续2回合",rg:55,rm:55},
+  "赵云":{a:"骑兵",b:[117,77,107,66],g:[2.65,1.52,2.15,2.29],s:"七进七出",st:"被动",sd:"提升自身17.5%-19.4%规避率，成功规避后触发龙胆：立刻对敌军随机两人造成45%-50%兵刃伤害，当前回合下一次龙胆的伤害系数降低5-5.5%。龙胆每个回合可触发7次",rg:100,rm:100},
+  "马超":{a:"骑兵",b:[118,57,103,75],g:[2.78,1.01,1.72,2.53],s:"纵马横枪",st:"被动",sd:"提升自身22.5%-25%会心几率，造成会心伤害后对目标发动追伤：造成1次30%-33.3%无视统率的兵刃伤害(无法触发会心)。若目标持有负面状态追伤伤害提升20%，追伤每个回合可触发5次",rg:100,rm:100},
+  "黄忠":{a:"弓兵",b:[115,71,101,58],g:[2.51,1.32,1.69,2.23],s:"定军扬威",st:"追击",sd:"普通攻击后，使攻击目标先攻和武力降低12-13.3(受武力影响)，持续2回合。然后对持有负面状态的敌军目标造成90%-100%兵刃伤害",rg:55,rm:55},
+  "诸葛亮":{a:"弓兵",b:[50,125,111,57],g:[0.52,3,2.3,1.65],s:"草船借箭",st:"指挥",sd:"自身攻心提升12%-13.3%，自身造成或受到伤害时，有50%概率对敌军随机单体造成40%-44.4%谋略伤害，每回合可触发5次",rg:100,rm:100},
+  "徐庶":{a:"骑兵",b:[95,109,93,87],g:[1.95,2.55,1.59,2.36],s:"折节学问",st:"主动",sd:"对敌军随机单体造成110%-122.2%谋略和兵刃伤害。若目标武力大于智力，则造成缴械，反之造成技穷，持续1回合",rg:60,rm:60},
+  "黄月英":{a:"弓兵",b:[31,109,93,46],g:[0.33,2.28,1.62,2],s:"木牛流马",st:"指挥",sd:"奇数回合开始时提升我军全体12.5%-13.8%造成伤害(受智力影响)，持续至回合结束。偶数回合开始时恢复我军全体兵力(治疗率110%-122.2%，受智力影响)",rg:100,rm:100},
+  "周仓":{a:"骑兵",b:[89,70,109,71],g:[1.7,1.02,2.05,1.92],s:"忠烈勇武",st:"被动",sd:"每个回合行动时恢复自身兵力(治疗率100%-111.1%，受智力和统率影响)，有20%-22.2%概率对敌军随机两人施加嘲讽和畏惧状态，持续2回合",rg:100,rm:100},
+  "孙权":{a:"弓兵",b:[90,96,101,74],g:[1.91,2.08,2.09,2.33],s:"虎踞江东",st:"指挥",sd:"自身每学习一个主动战法，我军全体提升3.5%-3.8%主动战法发动率，受到兵刃伤害降低2.5%-2.7%；自身每学习一个非主动战法，我军全体提升14%-15.5%连击率，受到谋略伤害降低2.5%-2.7%（对自身的提升受最高属性影响）。",rg:100,rm:100},
+  "孙策":{a:"骑兵",b:[112,77,110,74],g:[2.59,1.3,2.12,2.53],s:"制霸江东",st:"主动",sd:"对敌军随机两人造成100%-111.1%兵刃伤害（自身为后排时，兵刃系数提升25%-27.7%），并恢复自身兵力（治疗率50%-55.5%，额外受武力影响，自身为前排时，治疗系数提升15%-16.6%）。",rg:65,rm:65},
+  "孙坚":{a:"盾兵",b:[100,82,113,73],g:[2.18,0.77,2.3,1.71],s:"武烈破虏",st:"主动",sd:"降低敌军随机单体20-22.2点统率（受武力或统率最高值影响），持续2回合，并造成125%-138.8%兵刃伤害；若目标统率低于自身则额外施加震慑1回合，高于自身则使降低统率效果提升50%。",rg:55,rm:55},
+  "周瑜":{a:"弓兵",b:[77,114,104,62],g:[0.95,2.75,2.01,1.73],s:"临机制胜",st:"指挥",sd:"战斗中，敌我全体被施加异常状态时，有70%概率触发制胜：立刻对敌军随机两人造成30%-33.3%谋略伤害，每回合最多触发4次。累积触发4次制胜后，恢复我军全体兵力（治疗率20%-22.2%，受智力影响）。",rg:100,rm:100},
+  "太史慈":{a:"弓兵",b:[110,94,108,80],g:[2.49,1.22,1.89,2.54],s:"弦无虚发",st:"被动",sd:"每个回合开始时，有45%-50%概率获得1层蓄力；成功普通攻击后可消耗所有蓄力层数进行额外的普通攻击（无视缴械，次数等于蓄力层数）。自身普通攻击前若处于缴械或无法普通攻击状态，则有45%-50%概率获得1层蓄力。",rg:100,rm:100},
+  "甘宁":{a:"骑兵",b:[112,84,107,71],g:[2.51,1.32,1.75,2.59],s:"锦帆渠魁",st:"被动",sd:"普通攻击伤害提升70%-77.7%，普通攻击前提升自身5-5.5点武力，持续2回合，可叠加4次。",rg:100,rm:100},
+  "吕蒙":{a:"枪兵",b:[93,106,103,77],g:[1.9,2.38,1.8,2.19],s:"白衣渡江",st:"主动",sd:"对敌军随机两人造成80%-88.8%谋略伤害，并施加断粮，持续2回合；若目标已处于断粮状态，则额外对目标造成40%-44.4%谋略伤害。",rg:70,rm:70},
+  "鲁肃":{a:"枪兵",b:[72,109,98,80],g:[0.36,2.4,1.65,2.09],s:"划湘分荆",st:"主动",sd:"对敌我全体随机4个目标施加缴械，持续1回合。若选中我方目标，则使其受到伤害降低10%-11.1%（受智力影响）；若选中敌方目标，则使其受到伤害提升10%-11.1%，持续1回合。",rg:45,rm:45},
+  "程普":{a:"枪兵",b:[79,81,91,59],g:[1.58,1.54,2.32,1.7],s:"兴王定霸",st:"指挥",sd:"我军全体造成兵刃伤害后有60%概率恢复兵力（治疗率20%-22.2%，受智力和统率影响），造成谋略伤害后有60%概率使受到伤害降低7%-7.7%，持续2回合，可叠加2次。",rg:100,rm:100},
+  "黄盖":{a:"枪兵",b:[94,92,113,83],g:[1.58,1.62,2.18,1.91],s:"苦肉计",st:"主动",sd:"自身受到伤害降低15%-16.6%（受统率影响），持续2回合。令智力最高友军对自身造成30%-33.3%兵刃伤害，对敌军随机两人造成110%-122.2%谋略伤害，并施加火攻，持续2回合。",rg:50,rm:50},
+  "大乔":{a:"枪兵",b:[24,95,106,35],g:[0.35,2.15,1.69,1.72],s:"国色",st:"指挥",sd:"每个回合开始时，敌军随机两人受到伤害提升10%-11.1%，并恢复我军随机两人兵力（治疗率90%-100%，受智力影响）。",rg:100,rm:100},
+  "小乔":{a:"弓兵",b:[22,94,88,73],g:[0.38,2.14,1.64,2.39],s:"天香",st:"主动",sd:"对敌军随机两人施加虚弱，持续1回合。恢复我军随机两人兵力（治疗率125%-138.8%，受智力影响）。",rg:35,rm:35},
+  "孙尚香":{a:"弓兵",b:[107,79,97,70],g:[2.38,0.98,1.66,2.41],s:"弓腰姬",st:"追击",sd:"普通攻击后，对敌军随机单体造成160%-177.7%兵刃伤害，每有1名异性敌人该次伤害系数提升15%-16.6%，75%概率优先选择后排目标。",rg:65,rm:65},
+  "徐盛":{a:"枪兵",b:[89,87,107,34],g:[1.61,1.89,2.08,1.52],s:"百里疑城",st:"指挥",sd:"战斗开始前4回合，我军全体受到伤害前有12.5%-13.8%概率（受统率影响）获得1层抵御；第4回合开始时，自身统率提升20-22.2点，并对敌军全体施加洪水状态，持续2回合。",rg:100,rm:100},
+  "吕布":{a:"骑兵",b:[125,38,93,76],g:[3,0.7,1.89,2.57],s:"骁勇无前",st:"主动",sd:"与敌军全体相互进行1次普攻（互相普攻过程中自身免疫缴械状态）。若自身武力值高于目标，则额外造成50%-55.5%兵刃伤害。",rg:22,rm:40},
+  "董卓":{a:"盾兵",b:[101,87,110,85],g:[2.2,1.42,2.1,1.93],s:"权倾朝野",st:"指挥",sd:"每个回合行动时夺取敌我全体10点统率，并对敌军全体造成30%兵刃和谋略伤害（额外受统率影响），夺取的统率值在回合结束时返还，夺取效果每个回合下降10%。",rg:100,rm:100},
+  "貂蝉":{a:"骑兵",b:[20,104,97,55],g:[0.41,2.22,1.75,2.03],s:"闭月",st:"被动",sd:"自身受到来自异性的伤害降低12.5%-13.8%（受最高属性影响）。每个回合结束时，令友军武力最高单体兵刃伤害提升7.5%-8.3%，并对本回合内伤害过貂蝉的目标造成1次22.5%-25%无视统率的兵刃伤害。",rg:100,rm:100},
+  "张角":{a:"盾兵",b:[35,113,105,62],g:[0.43,2.55,1.99,1.53],s:"黄天当立",st:"主动",sd:"准备1回合，对敌军全体造成150%-166.6%谋略伤害，目标每多一种负面状态，谋略伤害系数提升15%-16.6%，可提升3次；并使自身获得黄天：发动准备战法时，有25%-27.7%概率跳过1回合准备，持续4回合。",rg:60,rm:60},
+  "张宝":{a:"盾兵",b:[66,101,99,65],g:[0.24,2.25,1.73,1.75],s:"妖风大作",st:"主动",sd:"对敌军随机两人造成140%-155.5%谋略伤害，并施加妖术和风暴状态，持续2回合；若目标已持有妖术状态，则该次伤害提升35%。",rg:60,rm:60},
+  "张梁":{a:"盾兵",b:[105,47,109,73],g:[2.15,0.51,1.98,2.08],s:"妖武",st:"主动",sd:"自身倒戈和规避率提升12.5%-13.8%，持续2回合，然后对敌军随机两人造成110%-122.2%兵刃伤害，并施加妖术，持续2回合。",rg:65,rm:65},
+  "华佗":{a:"弓兵",b:[13,106,68,55],g:[0.35,2.35,1.6,1.73],s:"麻沸散",st:"指挥",sd:"回合结束时，使我军兵力最低单体受到伤害降低8%-8.8%（受智力影响），对其施加清醒，持续1回合，并恢复其兵力（治疗率120%-133.3%，受智力影响）。",rg:100,rm:100},
+  "蔡文姬":{a:"弓兵",b:[18,107,94,87],g:[0.24,2.29,1.59,1.92],s:"悲愤诗",st:"主动",sd:"恢复我军兵力最低单体和统率最高单体兵力（治疗率90%-100%，受智力影响），并施加1层抵御；若目标已持有抵御状态，则额外恢复兵力（治疗率3%，受智力影响）。",rg:65,rm:65},
+  "李儒":{a:"骑兵",b:[27,105,88,60],g:[0.35,2.48,1.48,1.99],s:"鸩饮毒弑",st:"主动",sd:"对敌军随机两人施加1层鸩毒状态，持续2回合，并使两名队友获得2回合鸩弑：对持有鸩毒状态的目标造成兵刃或谋略伤害后，有25%-27.7%概率增加目标1层鸩毒状态。",rg:37,rm:55},
+  "袁绍":{a:"弓兵",b:[80,92,105,68],g:[2,1.8,2.03,2.25],s:"合聚群雄",st:"指挥",sd:"每个回合行动时，使我军武力/智力/先攻最高单体分别对敌军武力/智力/先攻最低单体造成37.5%兵刃和谋略伤害。",rg:100,rm:100},
+  "颜良":{a:"枪兵",b:[107,50,92,77],g:[2.4,0.76,1.69,2.56],s:"膂力过人",st:"追击",sd:"普通攻击后，对当前攻击目标造成75%-83.3%兵刃伤害；若目标武力低于自身，额外造成35%-38.8%兵刃伤害。",rg:100,rm:100},
+  "文丑":{a:"枪兵",b:[108,45,91,76],g:[2.4,0.67,1.68,2.4],s:"交锋震威",st:"追击",sd:"普通攻击后，获得必中状态，持续2回合，然后对敌军兵力最低单体造成140%-155.5%兵刃伤害。",rg:55,rm:55},
+  "华雄":{a:"骑兵",b:[105,43,87,83],g:[2.39,0.65,1.79,2.48],s:"耀武扬威",st:"主动",sd:"技穷自身2回合，对敌军随机单体造成125%-138%兵刃伤害和1次普通攻击（无视缴械状态）。",rg:100,rm:100},
+  "邹氏":{a:"盾兵",b:[16,94,88,64],g:[0.25,1.85,1.65,1.73],s:"顾盼生姿",st:"被动",sd:"战斗开始时，我军全体获得顾盼：受到的伤害、追击战法伤害、主动战法伤害降低8%-8.8%。邹氏受到兵刃伤害后有60%概率使我军全体顾盼效果降低1%-1.1%，最多降低8次；第4回合起，每回合恢复我军随机两人兵力（治疗率70%-77.7%）。",rg:100,rm:100},
+  "甄洛":{a:"弓兵",b:[22,103,103,56],g:[0.23,2.16,1.62,1.55],s:"流风回雪",st:"指挥",sd:"每个回合开始时，恢复自身兵力（治疗率70%-77.7%，受智力影响），并使随机一名队友（优先选择后排）获得1回合洛神：恢复自身兵力，造成伤害提升12.5%-13.8%，获得洛神后的首次非普通攻击伤害必定触发会心和奇谋。",rg:100,rm:100},
+  "庞德":{a:"骑兵",b:[106,71,93,73],g:[2.4,0.78,1.69,2.69],s:"陷阵蹈难",st:"被动",sd:"战斗第3、5回合，降低敌军全体15-16.6点统率和智力（受武力影响），持续2回合，随后造成170%-188.8%兵刃伤害。",rg:100,rm:100},
+  "贾诩":{a:"弓兵",b:[59,119,89,66],g:[0.21,2.75,1.73,2.06],s:"诡道玄机",st:"指挥",sd:"每个回合行动时有90%概率对敌军随机单体和一名队友施加混乱，持续2回合。若敌军目标已持有混乱状态，则额外造成150%→300%谋略伤害；若友军目标已持有混乱状态，则额外恢复其和自身兵力（治疗率55%→110%），我军全体对自身和友军造成的伤害降低30%→60%。",rg:100,rm:100},
+  "张辽":{a:"骑兵",b:[115,92,103,87],g:[2.55,1.49,1.95,2.61],s:"风袭逍遥",st:"被动",sd:"破甲提升10%→20%。每个回合开始时有60%概率（受已损失兵力影响）获得1回合清醒。若自身为前排，造成伤害后对敌军随机单体造成25%→50%的传递伤害，优先选择后排目标。",rg:100,rm:100},
+  "法正":{a:"弓兵",b:[52,100,83,76],g:[0.29,2.59,1.64,2.3],s:"睹事知机",st:"主动",sd:"对敌军全体施加睹事：下一次受到非普通攻击伤害后为攻击者恢复兵力（治疗率30%→60%，受智力影响），并额外受到来自法正的60%→120%谋略伤害。",rg:100,rm:100},
+  "马云禄":{a:"骑兵",b:[104,53,89,93],g:[2.43,1.24,1.65,2.54],s:"红妆缭乱",st:"追击",sd:"普通攻击后，对攻击目标施加畏惧，持续2回合，然后造成110%→220%兵刃伤害，有40%→80%概率额外造成110%→220%兵刃伤害。",rg:70,rm:70},
+  "陆逊":{a:"弓兵",b:[68,117,103,49],g:[0.44,2.74,1.96,1.88],s:"火烧连营",st:"主动",sd:"对敌军随机单体施加火攻，持续2回合，然后对已持有火攻状态的敌军目标施加1层焚烧状态，持续2回合，同时造成110%→220%谋略伤害，并有40%概率（受智力影响）额外施加1层焚烧状态。",rg:33,rm:60},
+  "田丰":{a:"弓兵",b:[50,84,65,66],g:[0.33,2.24,1.67,2.12],s:"荐计阻敌",st:"主动",sd:"使我军统率最高单体获得1层抵御，武力、智力、先攻提升20→40点（受最高属性影响），使敌军统率最低单体武力、智力、先攻降低20→40点（受最高属性影响），持续2回合。",rg:60,rm:60},
+  "陈宫":{a:"弓兵",b:[52,98,77,64],g:[0.63,2.54,1.87,1.94],s:"智令从计",st:"指挥",sd:"每个回合开始时，使我军武力最高单体获得1回合从计：受到谋略伤害降低7.5%→15%（受智力影响），发动追击战法后对敌军随机单体造成70%→140%谋略伤害（受目标武力影响）。",rg:100,rm:100},
+  "司马懿":{a:"盾兵",b:[69,119,114,47],g:[0.34,2.8,2.11,1.54],s:"鹰视狼顾",st:"主动",sd:"进行布局，获得随机1种布局状态（优先获得不同的状态），持续到战斗结束，25%→27.7%概率（受智力影响）再布局1次；并对敌军随机两人造成25%→27.7%谋略伤害，每多持有1种布局状态，谋略伤害系数提升10%→11.1%，可提升8次。",rg:55,rm:100},
+  "乐进":{a:"枪兵",b:[113,56,104,92],g:[2.35,0.86,1.81,2.33],s:"每战先登",st:"指挥",sd:"战斗开始时，自身及随机一名队友（优先同排）获得先登：先攻提升15→16.6点，造成伤害提升7%→7.7%（受先攻影响），受到伤害降低7%→7.7%（受先攻影响）。战斗前2回合，若自身为前排先登效果提升30%。",rg:100,rm:100},
+  "庞统":{a:"弓兵",b:[54,116,83,51],g:[0.55,2.65,1.75,1.65],s:"连环计",st:"指挥",sd:"自身看破提升10%→11.1%（受智力影响）。奇数回合对敌军全体施加1回合连环：受到伤害后，两名队友会受到12.5%→13.8%（受智力影响）的传递伤害。",rg:100,rm:100},
+  "甘夫人":{a:"弓兵",b:[25,102,106,90],g:[0.29,1.95,1.62,1.68],s:"皇思淑仁",st:"指挥",sd:"每个回合开始有30%→33.3%概率（受智力影响）提升我军随机两人9%→10%规避率，持续2回合。每个回合结束时恢复我军随机两人兵力（治疗率60%→66.6%）。",rg:100,rm:100},
+  "周泰":{a:"盾兵",b:[87,52,112,63],g:[1.5,0.78,2.21,1.45],s:"不屈意志",st:"被动",sd:"当队友即将受到高于当前兵力10%的伤害时，有40%→44.4%概率（受统率影响）为队友承担此伤害，每回合每名队友最多3次，承担的伤害降低25%→27.7%。自身即将阵亡且有队友存活时，有50%→55.5%概率触发不屈：免疫1次致命伤害。",rg:100,rm:100},
+  "公孙瓒":{a:"骑兵",b:[99,86,103,96],g:[2.01,1.91,1.9,2.3],s:"威震塞外",st:"追击",sd:"普通攻击后，提升自身12%→13.3%规避率（受先攻影响），持续2回合，然后对敌军随机两人造成70%→77.7%兵刃和谋略伤害（额外受双方先攻差值影响）。",rg:50,rm:50},
+  "曹纯":{a:"骑兵",b:[94,68,100,77],g:[2.13,0.67,1.91,2],s:"天下骁锐",st:"指挥",sd:"战斗开始后，我军骑兵和枪兵普通攻击之后，使自身造成伤害提升2.5%→2.7%（受最高属性影响），可叠加6次。第3回合起，使我军骑兵和枪兵行动时额外对敌军随机单体造成70%→77.7%兵刃伤害。",rg:100,rm:100},
+  "关银屏":{a:"骑兵",b:[108,60,89,86],g:[2.55,0.99,1.78,2.36],s:"虎啸生威",st:"被动",sd:"战斗中，每回合首次发动主动战法后有20%→22.2%概率（受武力影响）对敌军随机两人造成130%→144.4%兵刃伤害，并对其施加虚弱状态，持续1回合。",rg:100,rm:100},
+  "左慈":{a:"盾兵",b:[14,112,88,63],g:[0.34,2.65,2.13,1.77],s:"云行雨施",st:"指挥",sd:"战斗开始时，自身获得10层云身，受到伤害时令该次伤害降低10%→11.1%（额外受智力和云身层数影响）。两名队友因几率未发动主动战法时，有25%→27.7%概率（受智力影响）消耗1层云身令该次主动战法重新判定。",rg:100,rm:100},
+  "于吉":{a:"弓兵",b:[12,103,74,86],g:[0.21,2.51,1.87,1.97],s:"风急雨晦",st:"主动",sd:"对敌军全体造成60%→66.6%谋略伤害，并施加洪水状态，持续2回合。同时令自身及随机一名队友（优先同排）获得以下1-2个效果：恢复自身兵力（治疗率100%→111.1%，受智力影响）；免疫技穷状态，持续1回合；主动战法发动率提升5%→5.5%，持续1回合。",rg:55,rm:55},
+  "荀攸":{a:"弓兵",b:[41,114,87,59],g:[0.59,2.45,1.69,2.15],s:"十二奇策",st:"主动",sd:"对敌军随机两人造成110%→122.2%谋略伤害，并施加随机1种异常状态（优先施加未持有的状态）。",rg:60,rm:60},
+  "姜维":{a:"枪兵",b:[101,111,91,76],g:[2.39,2.52,2.01,1.99],s:"九伐中原",st:"指挥",sd:"每个回合结束时进行1-3次讨伐：对敌军随机两人造成20%→22.2%兵刃和谋略伤害。我军全体造成伤害后会使当前回合讨伐伤害系数提升2.5%→2.7%，可提升9次。累积讨伐3次后使敌军兵力最低单体产生逃兵（受智力和武力影响）。",rg:100,rm:100},
+  "步练师":{a:"盾兵",b:[33,105,97,81],g:[0.38,2.19,1.69,2.25],s:"淑懿之德",st:"主动",sd:"使两名队友获得2回合安抚：谋略伤害提升10%→11.1%（受智力影响），每个回合行动前恢复兵力（治疗率150%→166.6%，受智力影响）。",rg:55,rm:55},
+  "王异":{a:"枪兵",b:[17,110,94,86],g:[0.21,2.58,1.98,1.76],s:"巧策引锋",st:"被动",sd:"自身普通攻击或发动追击战法后，有20%→22.2%概率（受智力影响）对敌军随机两人造成50%→55.5%谋略伤害，并使目标受到伤害提升2%→2.2%（受智力影响），可叠加4次，持续到战斗结束",rg:100,rm:100},
+  "马腾":{a:"骑兵",b:[84,59,101,91],g:[2.07,0.73,2.23,1.87],s:"雄踞西凉",st:"指挥",sd:"战斗开始前3回合，使我方两名队友追击战法伤害提升10%→11.1%（受统率影响），且使其在每回合行动结束时有25%→27.7%（受统率影响）概率额外造成一次普通攻击，每个武将独立判断",rg:100,rm:100},
+  "袁术":{a:"盾兵",b:[76,89,104,80],g:[1.86,1.83,2.18,1.91],s:"僭号天子",st:"指挥",sd:"战斗开始前4回合，我军全体统率提升40→44.4点（受统率影响），获得的统率每回合结束时降低15点，并在第4回合开始时，令统率最高的队友获得玉玺。玉玺：伤害提升7.5%→8.3%（受统率影响），自身行动结束时，对敌军全体造成80%→88.8%兵刃伤害",rg:100,rm:100},
+  "皇甫嵩":{a:"盾兵",b:[89,85,111,65],g:[1.83,1.96,2.36,1.93],s:"兵动若神",st:"指挥",sd:"自身受到伤害降低6%→6.6%（受统率影响）。每个回合首次受到伤害后获得1个军令：我军全体统率提升12.5→13.8点，可叠加，最多持有10个。首次持有10层军令时对敌军全体造成130%→144.4%兵刃伤害（额外受统率差影响）",rg:100,rm:100},
+  "张宁":{a:"弓兵",b:[56,107,102,77],g:[0.7,2.4,2.85,1.6],s:"太平余响",st:"指挥",sd:"我军全体成功发动主动战法后，自身有80%概率对敌军随机两人造成70%→77.7%谋略伤害，每触发一次当前回合触发概率降低10%。如果敌军处于妖术状态，造成伤害的40%（受智力影响）为我军兵力最低单体恢复兵力",rg:100,rm:100},
+  "朱儁":{a:"弓兵",b:[82,99,106,88],g:[1.9,2.21,2.12,1.67],s:"围师必阙",st:"主动",sd:"夺取敌军随机两人13→14.4点统率（受智力影响）平均给予自身和统率最高队友，持续2回合，然后造成90%→100%谋略伤害（额外受统率差影响）",rg:70,rm:70},
+  "神韬驭势·诸葛亮":{a:"盾兵",b:[53,125,104,61],g:[0.56,3,2.24,1.71],s:"星罗棋布",st:"指挥",sd:"我军全体受到谋略伤害降低5%→5.5%（受智力影响，对自身的效果提升30%），战斗开始前施加星罗棋布，使阵型加成提升35%→38.8%（受智力影响），并根据阵型类型获得棋局增益",rg:100,rm:100},
+  "张春华":{a:"盾兵",b:[43,96,93,69],g:[0.35,2.19,2.12,1.56],s:"荼蘼心计",st:"指挥",sd:"我军智力最高单体普通攻击后对目标造成35%→38.8%谋略伤害（额外受心计层数影响），有10%→11.1%概率（受智力影响）获得1层心计：谋略伤害提升1.5%→1.6%，最多持有10层。每个回合智力最高单体行动后额外进行1次普通攻击（心计层数小于6层时无法发动追击战法）",rg:100,rm:100},
+  "张昭":{a:"弓兵",b:[16,103,83,87],g:[0.23,2.3,1.65,1.79],s:"直谏固政",st:"主动",sd:"驱散我军随机两人2种负面状态，并恢复其兵力（治疗率90%→100%，受智力影响）。并使敌军全体造成伤害降低12%→13.3%（受智力影响）持续2回合",rg:55,rm:55},
+  "曹丕":{a:"弓兵",b:[89,97,103,62],g:[1.62,2.28,2.12,1.62],s:"权御九锡",st:"指挥",sd:"战斗开始时，夺取敌军随机两人4%→4.4%受到伤害降低效果（受智力影响），并使我军先攻最低单体获得九锡：每回合行动时，夺取敌军随机两人5→5.5点智力（受智力影响），可叠加，持续至战斗结束",rg:100,rm:100},
+  "高顺":{a:"盾兵",b:[101,78,109,75],g:[2.12,0.75,2.21,1.74],s:"誓死无退",st:"指挥",sd:"我军每累积受到5000兵力的伤害后，我军盾兵有25%→27.7%概率（受统率影响）使自身造成伤害提升2%→2.2%，受到伤害降低2%→2.2%，可叠加5次，并对敌军随机两人造成50%→55.5%兵刃伤害",rg:100,rm:100},
+  "凌统":{a:"骑兵",b:[102,63,89,90],g:[2.18,0.88,1.42,2.42],s:"旋略勇进",st:"追击",sd:"普通攻击后，我军全体造成伤害提升3.5%→3.8%（额外受目标连击率影响），持续2回合，可叠加4次；随后对敌军全体造成40%→44.4%兵刃伤害",rg:70,rm:100},
+  "卞夫人":{a:"弓兵",b:[19,105,106,57],g:[0.23,2.18,1.8,1.5],s:"素衣约俭",st:"指挥",sd:"战斗前4回合，我军每累计受到2000兵力伤害后，使我军兵力最低的2人获得素衣：受到伤害降低7.5%→8.3%（受智力影响），持续到回合结束，可叠加4次；并有50%概率获得1层抵御",rg:100,rm:100},
+  "魏延":{a:"盾兵",b:[118,93,102,56],g:[2.66,1.6,2.16,1.63],s:"子午奇谋",st:"指挥",sd:"我军施加畏惧时，自身对目标造成30%→33.3%兵刃伤害并有15%→16.6%概率（受武力影响）施加1层流血，持续2回合。每次造成流血伤害后，获得1层狂骨：倒戈提升3%，可叠加15层。自身持有狂骨层数首次达到9/15层时，立即结算友军和敌军全体的流血伤害（不清除状态）",rg:100,rm:100},
+  "孟获":{a:"盾兵",b:[97,67,108,77],g:[2.1,0.64,2.44,1.92],s:"雄护南疆",st:"指挥",sd:"我军全体受到兵刃伤害降低4%→4.4%（受统率影响，我军为夷族时效果额外提升50%）；敌军全体受自带战法施加的属性降低状态后，有17.5%→19.4%概率使我军武力最高单体对目标造成45%→50%兵刃伤害。",rg:100,rm:100},
+  "祝融夫人":{a:"骑兵",b:[112,72,91,82],g:[2.46,0.9,1.95,2.18],s:"南疆烈刃",st:"被动",sd:"自身造成兵刃伤害时，若目标存在属性降低状态，有40%概率触发会心，并使伤害的12.5%→13.8%（受武力影响）为我军兵力最低单体恢复兵力；每回合行动时夺取敌军随机两人10→11.1点（受武力影响）武力、统率，持续到回合结束，并对敌军全体造成45%→50%兵刃伤害。",rg:100,rm:100},
+  "陆抗":{a:"弓兵",b:[78,109,108,64],g:[1.73,2.6,1.9,1.85],s:"决堰倾涛",st:"指挥",sd:"我军全体每次发动主动战法时，对敌军随机两人（优先未满层敌军）施加1层决堰：造成伤害降低1%→1.1%（受智力影响），可叠加15层。第3回合开始时对敌军全体施加3回合摧锋：每持有1层决堰，受到伤害提升1%→1.1%，且造成伤害后有4%→4.4%概率虚弱。",rg:100,rm:100},
+  "诸葛瑾":{a:"弓兵",b:[38,104,86,78],g:[0.55,2.35,2.28,1.32],s:"慎思笃行",st:"指挥",sd:"两名队友自带战法每次造成伤害后，获得1层笃行：受到伤害降低2%→2.2%（受智力影响），造成奇谋和会心伤害提升7.5%→8.3%，可叠加5层。回合结束时，持有笃行的武将对敌军随机单体造成10%→11.1%伤害，每层笃行提升伤害系数10%→11.1%，然后清除全部层数。",rg:100,rm:100},
+  "群·孙坚":{a:"盾兵",b:[106,70,100,85],g:[2.62,1.55,2.34,1.92],s:"诛凶殄逆",st:"主动",sd:"对敌军统率最低两人施加1层凶逆：受到伤害提升1.5%→1.67%（受武力影响），可叠加5层，并对其造成75%→83.33%兵刃伤害；若目标存在5层凶逆，额外使目标产生逃兵（受武力和目标已损兵力影响，最高1000）。发动后有25%→27.78%概率额外再释放一次。",rg:65,rm:65},
+  "木鹿大王":{a:"骑兵",b:[73,103,82,88],g:[1.22,2.33,1.76,1.98],s:"驱兽御象",st:"指挥",sd:"自身尝试发动主动战法时，有25%→27.78%概率（受最高属性影响）使敌军随机1-2人最高属性降低3%→3.33%，同时夺取目标8%受到伤害降低效果，可叠加，持续至回合结束，并对其造成40%→44.44%谋略伤害，每回合最多触发2次。",rg:100,rm:100},
+  "郝昭":{a:"盾兵",b:[92,97,101,56],g:[1.42,2.02,2.32,1.68],s:"千机重城",st:"指挥",sd:"我军全体行动时，有30%→33.33%概率（受统率影响）获得1层抵御，若其兵力低于50%，有25%→27.78%概率额外获得1层抵御。我军全体抵御消耗后，受到伤害降低4%→4.44%，造成谋略伤害提升4%→4.44%，可叠加2层，持续到回合结束。",rg:100,rm:100},
+  "王双":{a:"骑兵",b:[106,54,88,87],g:[2.52,0.88,1.68,2.51],s:"恃勇克敌",st:"追击",sd:"普通攻击后，对敌军武力最高单体造成125%→138.89%兵刃伤害，并使其造成伤害降低10%→11.11%（受武力影响），持续1回合；有50%概率额外对敌军兵力最低单体造成125%→138.89%兵刃伤害，并对其施加断粮，持续1回合。",rg:60,rm:60},
+  "神略冠世·周瑜":{a:"枪兵",b:[77,118,105,70],g:[0.95,2.79,2.32,1.73],s:"焰燎江天",st:"指挥",sd:"使友军智力最高单体获得协防：自身受到伤害时有50%概率由协防队友承担，并使该次伤害降低20%→22.22%（受智力影响）；协防队友通过自带战法造成谋略伤害前，有12.5%→13.89%概率对敌军随机2-3人施加迟滞，持续2回合，并造成26%→28.89%谋略伤害。",rg:100,rm:100},
+  "吴国太":{a:"盾兵",b:[60,94,91,84],g:[0.61,2.24,2.18,1.91],s:"凤仪淑慎",st:"指挥",sd:"战斗前3回合，我军全体女性武将获得庇佑：受到伤害降低10%→11.11%（受智力影响），且受到超过当前8%兵力时由友军各自分摊33%伤害。第3回合起，女性武将造成伤害提升7.5%→8.33%，行动时对敌军随机单体造成一次60%→66.67%伤害。",rg:100,rm:100},
+  "刘禅":{a:"弓兵",b:[47,69,101,56],g:[0.52,1.96,2.35,1.62],s:"释权御下",st:"指挥",sd:"战斗开始时放权给随机友军（优先前排）：将自身20%→22.22%兵力（受统率影响）给予目标，自身受到伤害时有20%→22.22%概率由目标承担；每回合开始时给予目标1→2层旨意，回合结束时目标每层旨意对随机敌军单体造成50%→55.56%伤害。",rg:100,rm:100},
+  "糜夫人":{a:"弓兵",b:[21,93,80,92],g:[0.41,2.08,1.78,1.83],s:"托孤赴义",st:"主动",sd:"令我军武力最高单体连击率提升25%→27.78%，持续2回合，并有25%→27.78%概率（受智力影响）获得以下效果：追击战法伤害提升5%→5.56%、倒戈提升5%→5.56%、追击战法发动率提升5%→5.56%，每种效果可叠加4次，持续到战斗结束。",rg:75,rm:100},
+  "钟会":{a:"盾兵",b:[102,103,107,85],g:[2.31,2.33,2.44,1.83],s:"怀锋献策",st:"指挥",sd:"战斗开始后使随机一名队友（优先后排）武力、智力提升自身6%→6.67%（受统率影响），并获得施策：受到自带战法伤害降低5%→5.56%，每次造成兵刃伤害前获得文韬，造成谋略伤害前消耗文韬获得武略。第2回合起施策目标行动时对随机敌军造成兵刃和谋略伤害。",rg:100,rm:100},
+  "王平":{a:"弓兵",b:[89,72,102,62],g:[1.9,1.57,2.32,1.69],s:"无当飞军",st:"指挥",sd:"战斗开始后前3回合，使我军全体弓兵获得无当：造成伤害提升7%→7.78%（受统率影响），无视兵种相克；每次造成伤害后有17.5%→19.44%概率对目标施加伏矢：受到伤害提升2%→2.22%，可叠加3层。回合结束时王平对处于伏矢的敌军造成一次50%→55.56%兵刃伤害。",rg:100,rm:100},
+  "南华老仙":{a:"盾兵",b:[48,113,101,71],g:[0.65,2.58,2.08,1.52],s:"太平授道",st:"指挥",sd:"战斗开始时给予全体友军《太平要术》，根据其最高属性获得不同战法：武力得斩将夺旗，智力得黄天惑心，统率得固若金汤，先攻得兵贵神速。友军每回合首次属性提升时，有25%→27.78%概率（受智力影响）使其对敌军全体造成50%→55.56%谋略伤害。",rg:100,rm:100},
+  "蒋钦":{a:"弓兵",b:[100,100,97,56],g:[2.05,2.05,1.83,1.78],s:"横江破阵",st:"指挥",sd:"每回合开始时，对敌军兵力最低单体施加破绽，持续到回合结束：受击率固定为85%，每次受到主动战法或追击战法伤害后，受到伤害提升2.5%→2.78%（受智力影响），可叠加5次，然后自身对其造成50%→55.56%兵刃伤害。",rg:100,rm:100}
+};
+
+/* 战法详表：t 类型 / r 发动率 / d 效果 / s 一句话定位 */
+const TAC_DB = {
+  "百战不殆":{t:"指挥",r:100,d:"我军统率/智力/武力最高单体受到伤害时，有60%概率对应提升3.5-7点统率/智力/武力，可叠加8次，持续到战斗结束，可对同一目标生效",s:"",rg:100,rm:100},
+  "避其锐气":{t:"指挥",r:100,d:"战斗开始前4回合，自身及随机友军单体受到伤害减少13%-26%",s:"",rg:100,rm:100},
+  "断敌粮道":{t:"指挥",r:100,d:"回合开始时，对敌军单体施加断粮，持续2回合。回合结束时，对持有断粮状态的敌军造成55%一110%谋略伤害",s:"",rg:100,rm:100},
+  "狂风大作":{t:"指挥",r:100,d:"第2和第4回合开始时，敌我全体会陷入风暴状态，持续2回合。奇数回合开始时，有60%概率对敌军全体造成50%一100%谋略伤害偶数回合开始时，有60%概率对敌军随机单体造成140%-280%谋略伤害",s:"",rg:100,rm:100},
+  "披坚执锐":{t:"指挥",r:100,d:"战斗开始时，使我军随机单体(优先前排)获得披坚：行动前恢复自身兵力(治疗率40%-80%，受目标智力统率影响），受到兵刃伤害降低10%-20%使我军武力最高单体获得执锐：普通攻击后，有50％概率对敌军随机单体造成1次50%一100%兵刃伤害",s:"",rg:100,rm:100},
+  "任人择势":{t:"指挥",r:100,d:"第3回合起，两名队友每回合有40%-80%概率使下一次伤害必定触发会心和奇谋，且该次会心和奇谋伤害提升20%-40%",s:"",rg:100,rm:100},
+  "上兵伐谋":{t:"指挥",r:100,d:"回合开始时，对敌军随机单体造成60%-120%谋略伤害，上兵伐谋伤害会随着回合数增加，每回合提升伤害10%",s:"",rg:100,rm:100},
+  "舍生取义":{t:"指挥",r:100,d:"战斗开始前2回合，我军全体连击率提升15%一30%，我军武力最高单体获得清醒，自身获得震慑，持续2回合",s:"",rg:100,rm:100},
+  "文治武功":{t:"指挥",r:100,d:"每个回合行动时有60%概率对敌军随机两人造成50%-100%兵刃和谋略伤害",s:"",rg:100,rm:100},
+  "蓄势待发":{t:"指挥",r:100,d:"每回合开始时提升两名队友3.5%一7%造成伤害，可叠加，持续到战斗结束",s:"",rg:100,rm:100},
+  "铸甲销戈":{t:"指挥",r:100,d:"战斗开始前3回合，我军全体在回合开始时有32.5%-65%概率获得1层抵御",s:"",rg:100,rm:100},
+  "趁火打劫":{t:"主动",r:50,d:"准备1回合，对敌军随机两人造成110%-220%谋略和兵刃伤害,若目标处于火攻状态，则额外施加混乱状态，持续2回合",s:"",rg:50,rm:50},
+  "筹划良策":{t:"主动",r:50,d:"提升自身10一20点智力，持续2回合，对敌军随机两人造成80%-160％谋略伤害",s:"",rg:50,rm:50},
+  "出其不意":{t:"主动",r:55,d:"对敌军随机单体造成175%一350%谋略伤害，若目标持有负面状态该次伤害值提升25%",s:"",rg:55,rm:55},
+  "洞若观火":{t:"主动",r:50,d:"恢复我军随机单体兵力(治疗率130%-260%，受智力影响），并使其获得清醒，持续2回合",s:"",rg:50,rm:50},
+  "风卷残云":{t:"主动",r:60,d:"对敌军随机两人造成90%-180%兵刃伤害，若目标处于风暴状态，则该次伤害提升25%。若自身处于风暴状态，则自身规避率提升5%-10%，持续2回合",s:"",rg:60,rm:60},
+  "伏兵四起":{t:"主动",r:50,d:"对敌军随机单体造成50%一100%至70%-140%兵刃伤害，施放4次",s:"",rg:50,rm:50},
+  "火羽":{t:"主动",r:40,d:"对敌军全体造成75%一150%兵刃伤害，并施加火攻，持续2回合",s:"",rg:40,rm:40},
+  "疾行侧击":{t:"主动",r:60,d:"对敌军随机单体造成75%一150%兵刃伤害，并施加畏惧，持续2回合，施放2次",s:"",rg:60,rm:60},
+  "坚壁清野":{t:"主动",r:50,d:"嘲讽敌军全体，并提升自身18一36点统率，持续2回合",s:"",rg:50,rm:50},
+  "坚如磐石":{t:"主动",r:55,d:"嘲讽全体敌军，并使自身受到伤害降低15%一30%，持续2回合",s:"",rg:55,rm:55},
+  "揭竿而起":{t:"主动",r:45,d:"对敌军随机两人造成75%一150%兵刃伤害，并对目标施加断粮，持续1回合",s:"",rg:45,rm:45},
+  "决水破敌":{t:"主动",r:60,d:"对敌军随机两人造成50%-100%谋略伤害，若目标处于洪水状态。则额外造成30%一60%谋略伤害，否则施加洪水，持续2回合",s:"",rg:60,rm:60},
+  "克敌如风":{t:"主动",r:50,d:"对敌军随机单体造成120%-240%兵刃伤害(优先选择后排），并施加风暴,持续2回合。若目标已处于风暴状态则额外降低其12.5-25点先攻，持续2回合",s:"",rg:50,rm:50},
+  "料事如神":{t:"主动",r:45,d:"对敌军随机两人造成90%-180%谋略伤害，并有50%概率施加技穷，持续1回合",s:"",rg:45,rm:45},
+  "烈火焚营":{t:"主动",r:45,d:"对敌军全体造成40%一80%谋略伤害，并施加火攻状态，持续2回合。再进行3次焚营：对敌军随机单体造成40%一80％谋略伤害。若目标处于风暴状态，焚营的伤害值提升30%",s:"",rg:45,rm:45},
+  "破军袭敌":{t:"主动",r:50,d:"准备1回合，对敌军全体造成150%-300%兵刃伤害",s:"",rg:50,rm:50},
+  "破阵驰围":{t:"主动",r:60,d:"准备1回合，使敌军随机单体受到伤害提升15%一30%，持续2回合。然后对其造成220%一440%兵刃伤害",s:"",rg:60,rm:60},
+  "奇门遁甲":{t:"主动",r:40,d:"准备1回合,对敌军全体造成125%一250%谋略伤害，并有12.5%-25％概率施加震慑，持续1回合，目标每多一种异常状态，谋略伤害系数提升25%，震慑概率提升8%，可提升5次",s:"",rg:40,rm:40},
+  "巧利天灾":{t:"主动",r:50,d:"对除自身外的敌我全体目标造成70%一140%谋略伤害若为敌军目标且处于火攻状态，则有35%概率施加混乱，持续1回合若为敌军目标且处于洪水状态，则有35%概率施加缴械，持续1回合若为敌军目标且处于风暴状态，则有35%概率施加技穷，持续1回合",s:"",rg:50,rm:50},
+  "青囊急救":{t:"主动",r:55,d:"驱散我军兵力最低单体3种负面状态，并恢复其兵力(治疗率130%一260%，受智力影响）",s:"",rg:55,rm:55},
+  "清风驱疾":{t:"主动",r:60,d:"驱散我军随机两人1种负面状态，并恢复其兵力(治疗率90%-180%，受智力影响）",s:"",rg:60,rm:60},
+  "屈人之兵":{t:"主动",r:null,d:"对敌军随机两人施加缴械，持续1回合，若目标已持有缴械，则使其造成伤害降低7.5%一15%，持续2回合",s:"",rg:22,rm:40},
+  "上智为间":{t:"主动",r:45,d:"使敌军随机单体混乱，持续1回合，并造成150%一300%谋略伤害",s:"",rg:45,rm:45},
+  "势如破竹":{t:"主动",r:null,d:"提升自身20%会心几率，持续2回合，然后对敌军全体造成70%一140％兵刃伤害",s:"",rg:27.5,rm:50},
+  "束手无策":{t:"主动",r:45,d:"对敌军随机单体造成100%-200%谋略伤害，并施加技穷，持续1回合",s:"",rg:45,rm:45},
+  "水淹七军":{t:"主动",r:40,d:"准备1回合，对敌军全体施加洪水，持续2回合，并造成130%一260%兵刃伤害，并施加技穷或缴械中的一种，持续1回合",s:"",rg:40,rm:40},
+  "威名显赫":{t:"主动",r:null,d:"提升自身30%倒戈，持续2回合。然后对敌军随机两人造成110%-220%兵刃伤害",s:"",rg:27.5,rm:50},
+  "文武双全":{t:"主动",r:65,d:"对敌军武力最高单体造成110%-220%谋略伤害，对敌军智力最高单体造成110%一›220%兵刃伤害",s:"",rg:65,rm:65},
+  "无难之志":{t:"主动",r:null,d:"提升两名队友22.5%一45%连击率和20%倒戈，持续2回合",s:"",rg:38.5,rm:70},
+  "五雷轰顶":{t:"主动",r:50,d:"准备1回合，对敌军随机单体造成80%一160%谋略伤害，施放5次，每次命中持有洪水状态的目标时，额外对其造成20%一40%谋略伤害",s:"",rg:50,rm:50},
+  "一计决胜":{t:"主动",r:35,d:"准备1回合，对敌军随机两人造成110%-220%谋略伤害，并施加虛弱状态,持续2回合，若目标已持有虚弱状态，则额外造成25%-50%谋略伤害",s:"",rg:35,rm:35},
+  "迎敌":{t:"主动",r:50,d:"准备1回合，提升自身10%-20%破甲，持续2回合，然后对敌军单体造成220%一440%兵刃伤害，优先选择前排目标",s:"",rg:50,rm:50},
+  "咏歌尝酒":{t:"主动",r:65,d:"恢复我军随机两人兵力(治疗率65%-130%，受智力影响），并提升其8-16点统率，持续2回合",s:"",rg:65,rm:65},
+  "运筹帷幄":{t:"主动",r:45,d:"降低敌军随机两人15-30武力，智力，统率，先攻(受智力影响），持续2回合",s:"",rg:45,rm:45},
+  "斩将夺旗":{t:"主动",r:55,d:"对统率最低的敌军单体造成110%-220%兵刃伤害，并施加断粮，持续2回合，若目标已持有断粮状态，则额外造成40%一80%兵刃伤害",s:"",rg:55,rm:55},
+  "战八方":{t:"主动",r:55,d:"对敌军全体造成65%一130%兵刃伤害，并施加畏惧，持续2回合",s:"",rg:55,rm:55},
+  "指点乾坤":{t:"主动",r:50,d:"令我军武力最高单体对敌军全体造成40%一80%兵刃伤害，令我军智力最高单体对敌军全体造成40%-80%谋略伤害",s:"",rg:50,rm:50},
+  "横征暴敛":{t:"被动",r:100,d:"战斗中，施加负面效果后恢复自身兵力(治疗率20%-40%，受智力和统率影响），并使自身受到伤害降低5%一10%，持续2回合，可叠加4次",s:"",rg:100,rm:100},
+  "计逐穷寇":{t:"被动",r:100,d:"造成谋略伤害后，有30%一60%概率对敌军随机单体造成1次普通攻击，每回合最多触发1次",s:"",rg:100,rm:100},
+  "来好息师":{t:"被动",r:100,d:"每回合结束时，恢复我军前排全体兵力(治疗率45%-90%，受智力影",s:"",rg:100,rm:100},
+  "临危勇烈":{t:"被动",r:100,d:"自身反击率提升20%一40%，受到普通攻击伤害降低10%-20%",s:"",rg:100,rm:100},
+  "强袭":{t:"被动",r:100,d:"普通攻击后，对敌军随机单体造成该次普通攻击40%一80%的传递伤害",s:"",rg:100,rm:100},
+  "如沐春风":{t:"被动",r:100,d:"每个回合行动时恢复自身兵力(治疗率70%-140%，受智力和统率影响）",s:"",rg:100,rm:100},
+  "如有神助":{t:"被动",r:100,d:"主动战法发动率提升4%一8%，主动战法伤害提升7.5%-15%",s:"",rg:100,rm:100},
+  "锐不可当":{t:"被动",r:100,d:"提升自身8%一16%破甲和17.5%-35%造成伤害",s:"",rg:100,rm:100},
+  "谈笑诛心":{t:"被动",r:100,d:"敌军被施加负面状态时，有60%概率对敌军随机单体造成55%-110%谋略伤害，每回合最多触发2次",s:"",rg:100,rm:100},
+  "万夫莫当":{t:"被动",r:100,d:"普通攻击后，有60%概率对攻击目标的两名队友造成该次普通攻击50%-100%的传递伤害，若自身武力高于目标，则额外造成15%-30%兵刃伤害",s:"",rg:100,rm:100},
+  "王佐之才":{t:"被动",r:100,d:"自身奇谋提升10%一20%(受智力影响），造成谋略伤害后有50%概率提升百身5一10点智力，持续2回合，可叠加4次",s:"",rg:100,rm:100},
+  "忘私相助":{t:"被动",r:100,d:"自身受到伤害前，有50%概率恢复两名队友兵力(治疗率25%-50%，受智力和统率影响）",s:"",rg:100,rm:100},
+  "骁勇之姿":{t:"被动",r:100,d:"自身连击率提升30%一60%，造成伤害提升5%-10%",s:"",rg:100,rm:100},
+  "以静制动":{t:"被动",r:100,d:"奇数回合，自身无法进行普通攻击，受到兵刃伤害，普通攻击伤害，追击战法伤害减少15%一30%偶数回合，自身无法发动主动战法，受到谋略伤害，主动战法伤害减少15%-30%",s:"",rg:100,rm:100},
+  "以战养战":{t:"被动",r:100,d:"武力提升10-20点，普通攻击后，恢复自身兵力(治疗率55%一110%，受智力和武力影响）",s:"",rg:100,rm:100},
+  "勇冠三军":{t:"被动",r:100,d:"自身倒戈提升15%-30%，普通攻击之后，使自身造成兵刃伤害提升3％一6%，可叠加6次，累积进行3次普通攻击之后，对敌军随机单体造成100%-200%兵刃伤害",s:"",rg:100,rm:100},
+  "兵贵神速":{t:"追击",r:40,d:"普通攻击后，提升自身15一30点先攻，持续2回合，并对敌军随机两人造成90%-180%兵刃伤害(额外受先攻影响）",s:"",rg:40,rm:40},
+  "乘虚而入":{t:"追击",r:40,d:"普通攻击后，对敌军随机单体造成140%-280%兵刃伤害，若目标持有虚弱状态，则该次伤害值提升30%，若未持有虚弱状态，则有65%概率施加虚弱，持续1回合",s:"",rg:40,rm:40},
+  "攻其不备":{t:"追击",r:40,d:"普通攻击后，对攻击目标造成140%一280%兵刃伤害，并施加技穷，持续1回合。若目标已处于技穷状态则有50%概率施加震慑，持续1回合",s:"",rg:40,rm:40},
+  "横扫千军":{t:"追击",r:45,d:"普通攻击后，对敌军全体造成60%-120%兵刃伤害，成功释放后下一次横扫千军伤害系数提升12%，可叠加5次，持续到战斗结束",s:"",rg:45,rm:45},
+  "计袭粮仓":{t:"追击",r:45,d:"普通攻击后，对攻击目标造成150%-300%谋略伤害，并施加断粮，持续2回合，若目标已持有断粮状态则额外对其造成50%一100%谋略伤害",s:"",rg:45,rm:45},
+  "临阵突袭":{t:"追击",r:40,d:"普通攻击后，降低目标15一30点统率，持续2回合，然后对其造成125%-250%兵刃伤害",s:"",rg:40,rm:40},
+  "乱敌方阵":{t:"追击",r:35,d:"普通攻击后，对攻击目标造成110%-220%兵刃伤害。并施加混乱，持续1回合",s:"",rg:35,rm:35},
+  "奇计迭出":{t:"追击",r:40,d:"普通攻击后，对敌军随机单体造成125%一250%谋略伤害，优先选择敌军后排",s:"",rg:40,rm:40},
+  "千里突袭":{t:"追击",r:40,d:"普通攻击后，对先攻最低的敌军单体造成140%-280%(额外受双方先攻差值影响）兵刃伤害，若目标为后排额外造成50%-100%兵刃伤害",s:"",rg:40,rm:40},
+  "轻装驰援":{t:"追击",r:null,d:"普通攻击后，对我军随机两人施加1层抵御，并使其受到伤害降低10%-20%，持续2回合",s:"",rg:27.5,rm:50},
+  "铁骑横冲":{t:"追击",r:40,d:"普通攻击后，提升自身10%一20%会心几率，持续2回合，然后对当前目标造成200%一400%兵刃伤害。无论是否发动，该伤害系数每回合降低25%",s:"",rg:40,rm:40},
+  "夜袭":{t:"追击",r:45,d:"普通攻击后，对敌军随机两人造成60%-120%兵刃伤害，若自身先攻大于目标则额外造成25%一50%兵刃伤害",s:"",rg:45,rm:45},
+  "辕门射戟":{t:"追击",r:70,d:"普通攻击后，对敌军随机单体造成100%-200%兵刃伤害。若自身为后排，则有75%概率提升自身5%一10%主动战法发动率，持续2回合，可叠加3次",s:"",rg:70,rm:70},
+  "摧坚克难":{t:"被动",r:100,d:"提升自身20%会心几率，每个回合行动结束时对敌军随机两人造成110%兵刃伤害。",s:"常驻会心加成，每回合固定群体兵刃伤害",rg:100,rm:100},
+  "知人善任":{t:"主动",r:65,d:"使我军智力最高单体受到伤害降低25%（受智力影响），持续2回合，并获得1层抵御。",s:"单体减伤加抵御，专保智力核心输出",rg:75,rm:75},
+  "三军夺气":{t:"追击",r:55,d:"普通攻击后，使攻击目标武力、智力、统率降低30点，持续2回合，最多可叠加5次。",s:"普攻后逐层削弱敌方三围属性",rg:55,rm:55},
+  "乘间投隙":{t:"追击",r:60,d:"普通攻击后，对敌军随机单体施加混乱，持续1回合，并造成120%谋略伤害，若目标已处于混乱状态，则对其友军随机单体造成100%谋略伤害。",s:"普攻后施加混乱并追加谋略伤害",rg:60,rm:60},
+  "韬光养晦":{t:"被动",r:100,d:"自带主动战法发动率提升6%（受智力影响），每个回合提升自身7%谋略伤害，可叠加，持续到战斗结束。",s:"提升自带主动发动率，逐回合叠谋略增伤",rg:100,rm:100},
+  "奇正相生":{t:"指挥",r:100,d:"第2回合起，回合开始时，有65%概率恢复我军随机两人兵力（治疗率为150%，受智力影响），回合结束时，有65%概率对敌军随机两人造成150%谋略伤害。",s:"第二回合起每回合双向治疗与谋略输出",rg:100,rm:100},
+  "固若金汤":{t:"指挥",r:100,d:"自身统率提升15%，第2回合起，每个回合开始时有60%概率（受统率影响）嘲讽敌军随机两人，持续2回合。",s:"提升统率并概率嘲讽两人，前排承伤核心",rg:100,rm:100},
+  "胜敌益强":{t:"被动",r:100,d:"造成兵刃伤害后提升自身16点武力，可叠加8次，造成谋略伤害后提升自身16点智力，可叠加8次。",s:"兵刃与谋略输出分别叠加武力智力",rg:100,rm:100},
+  "任人唯贤":{t:"主动",r:60,d:"提升我军随机两人15%造成伤害，25点统率，持续2回合。",s:"群体增伤兼加统率，通用辅助增益",rg:60,rm:60},
+  "穷追不舍":{t:"被动",r:100,d:"每个回合行动时有60%概率对持有异常状态的敌军造成120%兵刃伤害，每个目标独立判定。",s:"专打异常状态敌人，追加兵刃伤害",rg:100,rm:100},
+  "缮甲厉兵":{t:"被动",r:100,d:"自身反击率提升25%—27.7%，成功普通攻击后，使自身受到兵刃伤害降低2.5%—2.7%，持续2回合，可叠加4次。",s:"拉高反击率并叠加兵刃减伤",rg:100,rm:100},
+  "同舟共济":{t:"指挥",r:100,d:"每个回合行动时恢复自身和随机一名队友兵力（治疗率45%—50%，受智力和统率影响）。",s:"每回合稳定治疗自身与随机队友",rg:100,rm:100},
+  "金城汤池":{t:"指挥",r:100,d:"回合开始时我军全体有40%—44.4%概率获得1层抵御，每个回合概率降低12%。",s:"开局全体概率得抵御，逐回合衰减",rg:100,rm:100},
+  "明其虚实":{t:"主动",r:45,d:"夺取敌军随机两人10—11.1点智力、统率（受智力影响），持续2回合，并造成70%—77.7%谋略伤害。",s:"夺取敌方智统属性并造成谋略伤害",rg:45,rm:45},
+  "烈火张天":{t:"主动",r:50,d:"对敌军全体施加火攻，持续2回合，并造成45%—50%谋略和兵刃伤害。",s:"全体火攻，谋略兵刃双属性伤害",rg:50,rm:50},
+  "冲锐巧变":{t:"主动",r:22,d:"对敌军随机单体造成180%—360%兵刃伤害，并使自身下一次释放的准备战法跳过一定回合准备。",s:"高倍率单体兵刃，加速准备战法发动",rg:22,rm:40},
+  "折冲御侮":{t:"指挥",r:100,d:"战斗开始前3回合，我军随机两人受到伤害降低12%→13.3%（受智力影响），并在第4回合开始时为我军全体恢复兵力（治疗率180%→200%，受智力影响）。",s:"前三回合群体减伤，第四回合强力治疗",rg:100,rm:100},
+  "洗筋伐髓":{t:"被动",r:100,d:"回合开始时，使自身造成伤害提升5%→5.5%，可叠加3次，持续到战斗结束。回合行动时，有55%概率使自身获得以下效果：恢复自身兵力（治疗率100%—111.1%，受最高属性影响）；受到伤害降低10%—11.1%，持续1回合，每个效果独立判断。",s:"逐回合叠增伤，行动时自愈或减伤",rg:100,rm:100},
+  "经天纬地":{t:"主动",r:45,d:"准备1回合，对敌军全体造成130%→144.4%谋略伤害，并有40%→44.4%概率使目标随机获得1种控制状态，持续2回合。",s:"准备一回合全体谋略伤害并附带控制",rg:45,rm:45},
+  "文韬武略":{t:"追击",r:32,d:"普通攻击后，对敌军智力最低单体造成80%→88.8%谋略伤害，对敌军统率最低单体造成80%→88.8%兵刃伤害。",s:"普攻后分别打击智力与统率最低目标",rg:32,rm:50},
+  "挫锐折锋":{t:"指挥",r:100,d:"战斗开始前3回合，敌军武力最高单体造成兵刃伤害降低12.5%—13.8%（受统率影响），敌军智力最高单体造成谋略伤害降低12.5%—13.8%（受统率影响）。",s:"前三回合双削敌方核心输出伤害",rg:100,rm:100},
+  "运智铺谋":{t:"被动",r:100,d:"普通攻击后，谋略伤害提升3.5%→3.8%，可叠加5次。造成谋略伤害后，有25%→27.7%概率对敌军随机单体造成1次普通攻击，每个回合最多触发1次。",s:"普攻叠谋略增伤，谋伤后追加普攻",rg:100,rm:100},
+  "十面埋伏":{t:"主动",r:45,d:"对敌军全体造成75%→83.3%兵刃伤害，并有75%概率施加断粮，持续1回合。",s:"全体兵刃伤害并高概率施加断粮",rg:45,rm:45},
+  "空城计":{t:"指挥",r:100,d:"战斗开始前3回合，敌我全体主动战法发动率降低7%→7.7%（受智力影响）；第4回合开始时，我军智力最高单体造成谋略伤害提升8%→8.8%（受智力影响），我军智力最低单体受到谋略伤害降低8%→8.8%（受智力影响）。",s:"前三回合全场主动战法发动率下降",rg:100,rm:100},
+  "步步为营":{t:"指挥",r:100,d:"每回合开始时，有60%概率使自身及随机友军单体受到的伤害降低12%→13.3%（受统率影响），持续1回合，每回合触发概率提升5%→5.5%，每个武将独立判断。",s:"每回合概率给自身与友军减伤并递增",rg:100,rm:100},
+  "智破千军":{t:"追击",r:50,d:"普通攻击后，对敌军随机两人造成90%→100%谋略伤害，并有17.5%→19.4%（受智力影响）令该次伤害额外提升20%，每个目标独立判定。",s:"普攻后群体谋略伤害并可自我增伤",rg:50,rm:50},
+  "谋而后动":{t:"追击",r:75,d:"普通攻击后，对敌军全体造成20%→22.2%谋略伤害，有50%概率（受智力影响）额外再发动一次谋而后动（无法再次发动），谋而后动的伤害系数每回合提升6%→6.6%。",s:"普攻后全体谋略伤害，可连环并逐回合增伤",rg:75,rm:75},
+  "黄天惑心":{t:"主动",r:55,d:"对敌方全体造成70%→77.7%的谋略伤害，并施加妖术持续2回合，若目标已持有妖术状态则额外使其造成伤害降低8%→8.8%，持续1回合。",s:"全体谋略伤害施加妖术，压制已中妖术者",rg:55,rm:55},
+  "断戈夺锋":{t:"主动",r:50,d:"对敌军随机两人造成110%→122.2%兵刃伤害，并有37.5%→41.6%概率施加缴械，持续1回合。",s:"随机两人兵刃伤害并概率缴械",rg:50,rm:50},
+  "惩前毖后":{t:"指挥",r:100,d:"每个回合开始时，对敌军随机两人造成45%→50%谋略伤害（额外受全队累积治疗量影响）。每个回合结束时，恢复我军前排兵力（治疗率25%→27.7%，受智力影响）。",s:"每回合谋略伤害加治疗，随治疗量放大",rg:100,rm:100},
+  "神略制变":{t:"主动",r:100,d:"前4回合发动时，恢复我军随机两人兵力（治疗率55%→61.1%，受智力影响）；后4回合发动时，对敌军随机两人造成80%→88.8%谋略伤害。",s:"前四回合治疗，后四回合转为谋略输出",rg:100,rm:100},
+  "万军辟易":{t:"追击",r:35,d:"普通攻击后，对敌军全体造成70%→77.7%兵刃伤害，偶数回合发动时额外对敌军兵力最低单体造成50%—55.5%兵刃伤害，若上个回合没有发动，该次战法伤害提升50%。",s:"普攻后全体兵刃伤害，漏发后补偿增伤",rg:35,rm:35},
+  "潜龙在渊":{t:"指挥",r:100,d:"战斗开始前3回合，自身无法进行普通攻击。第4、6、8回合结束时，分别对敌军全体造成170%→188.8%、190%→211.1%、210%→233.3%的伤害（伤害类型由武力和智力最高决定）。",s:"前三回合禁普攻，后半场三次全体爆发",rg:100,rm:100},
+  "御敌临前":{t:"主动",r:75,d:"使自身和一名随机队友受到伤害降低10%→11.1%（受先攻影响），持续1回合，若自身为前排，额外恢复自身兵力（治疗率60%→66.6%，受智力和先攻影响）。",s:"自身与队友减伤，站前排额外自愈",rg:75,rm:75},
+  "虎步连环":{t:"追击",r:50,d:"普通攻击后，对敌军随机两人造成55%→61.1%兵刃伤害并有30%→33.3%概率使目标随机获得1种控制状态，持续1回合，每个目标独立判定。",s:"普攻后群体兵刃伤害并概率施加控制",rg:50,rm:50},
+  "蹈锋饮血":{t:"被动",r:100,d:"受到伤害后，有27.5%→30.5%概率提升自身2.5→2.7点武力（受武力影响），可叠加15次，持续到战斗结束，并对伤害来源施加畏惧，持续2回合，若目标已持有畏惧效果则额外使其受到伤害提升4%—4.4%，可叠加2次，持续2回合。每回合最多触发4次。",s:"受击叠加武力并施加畏惧，越打越强",rg:100,rm:100},
+  "践墨随敌":{t:"被动",r:100,d:"战斗前3回合，自身受到伤害后，30%→33.3%概率降低伤害来源25→27.7点武力（受智力影响）、25→27.7点智力（受统率影响），可叠加3次，持续到回合结束。",s:"前三回合受击反向削弱攻击者属性",rg:100,rm:100},
+  "机变无穷":{t:"被动",r:100,d:"自带战法造成伤害后，有30%→33.3%概率（受智力影响）提升5%→5.5%谋略伤害，可叠加，持续到回合结束，并对随机敌军造成30%→33.3%谋略伤害。每回合最多触发4次。",s:"自带战法命中后叠谋略增伤并追加伤害",rg:100,rm:100},
+  "掠阵破军":{t:"被动",r:100,d:"提升自身7.5%→8.3%破甲（受规避率影响），每回合结束时，对敌军全体造成25%→27.7%的伤害（伤害类型由武力和智力最高决定，本回合内自身每成功规避一次，额外提升10%系数，最高可提升50%）。",s:"提升破甲，回合末全体输出随规避次数放大",rg:100,rm:100},
+  "及锋而试":{t:"主动",r:60,d:"提升自身10%→11.1%兵刃伤害，持续2回合，然后对敌军随机两人造成80%→88.8%兵刃伤害，目标存在属性降低状态，该次伤害系数额外提升30%。",s:"自我兵刃增伤后打击随机两人，克制降属性",rg:60,rm:60},
+  "调和阴阳":{t:"指挥",r:100,d:"自身与随机友方单体受到兵刃或谋略伤害前，有35%概率令得目标造成的该类伤害降低1.5%→1.6%，持续2回合可叠加10次，同时恢复其兵力（治疗率12.5%→13.8%，受智力影响），每回合最多触发3次。我军每存在一名女性武将，该次治疗率额外提升10%。",s:"受伤前概率减伤并回血，女性武将治疗加成",rg:100,rm:100},
+  "诱敌深入":{t:"主动",r:70,d:"嘲讽全体敌军，持续1回合，并获得2.5%→2.7%（受先攻影响）当前兵力的伏兵。伏兵：功能性增益状态，数量上限1500，回合结束时消失，受到伤害时，消耗伏兵抵挡其中50%的伤害，并使伤害来源产生等额逃兵。",s:"嘲讽全体并获得伏兵抵挡半数伤害",rg:70,rm:70},
+  "风助火势":{t:"主动",r:70,d:"对敌军全体施加风暴和火攻，持续1回合，若目标已持有风暴状态，则额外使其武力降低10→11.1点（受武力影响）持续1回合；若目标已持有火攻状态，则额外使其智力降低10→11.1点（受智力影响），持续1回合。",s:"全体风暴加火攻，强化已中状态目标",rg:70,rm:70},
+  "瞋目横矛":{t:"指挥",r:100,d:"战斗开始时，使我军随机单体（优先前排）获得横矛：造成伤害后，有25%→27.7%概率（受横矛持有者武力影响）对目标施加畏惧（每回合每名敌军最多触发1次）持续1回合，若目标已持有畏惧，则兵刃伤害提升1%→1.1%（受横矛持有者武力影响），可叠加。",s:"给单体贴横矛，造伤概率施加畏惧并增伤",rg:100,rm:100},
+  "恩威并行":{t:"指挥",r:100,d:"战斗开始前3回合，自带战法造成治疗后（攻心和倒戈无效），令目标受到伤害降低1.5%→1.67%（受智力和统率影响），可叠加6次，持续到战斗结束；第4回合起，每回合行动时，对敌军随机两人造成25%→27.78%谋略伤害（额外受全队累积治疗量影响）。",s:"前三回合治疗叠减伤，第四回合起转输出",rg:100,rm:100},
+  "未雨绸缪":{t:"主动",r:60,d:"获得1层抵御，且奇谋几率和奇谋伤害提升4%→4.44%（受智力影响，自身每存在1种功能性增益状态，额外提升1%→1.11%，最多可提升8次），持续2回合，然后对敌军随机两人造成70%→77.78%谋略伤害。",s:"获得抵御并叠奇谋，按增益数量放大",rg:60,rm:60},
+  "岿然不动":{t:"指挥",r:100,d:"我军全体每消耗2次抵御，我军全体获得1层据守：统率提升12→13.33点，可叠加3次，持续到回合结束。回合结束时，恢复我军兵力最低单体兵力（治疗率30%→33.33%，受智力和统率影响），每持有1层据守，治疗率提升20%。",s:"消耗抵御叠据守统率，回合末治疗最低兵力",rg:100,rm:100},
+  "睿虑合图":{t:"指挥",r:100,d:"我军前排受到伤害后，使我军随机2人奇谋提升1%→1.11%（受智力影响），可叠加15次，持续到战斗结束。",s:"前排承伤为全队叠加奇谋属性",rg:100,rm:100},
+  "潜师袭远":{t:"指挥",r:100,d:"我军每造成2次自带战法伤害后，自身获得1层潜袭：受到伤害降低1.5%→1.67%（受智力影响），可叠加6层，持续到回合结束，满层时，额外使自身造成谋略伤害提升5%→5.56%（受智力影响），持续1回合。每回合结束时，有25%→27.78%概率（每持有1层潜袭，额外提升7%）为我军兵力最低单体施加治疗（治疗率80%→88.89%，受智力影响）。",s:"自带战法伤害叠减伤，满层增伤并概率治疗",rg:100,rm:100},
+  "拔刀相向":{t:"被动",r:100,d:"战斗中，自身尝试发动主动战法时，最高属性提升5→5.56点，造成伤害提升3.5%→3.89%（受最高属性影响），可叠加5次，持续到战斗结束。",s:"发动主动战法叠加最高属性与增伤",rg:100,rm:100},
+  "乐不思蜀":{t:"主动",r:60,d:"使自身和随机友军单体规避率提升5%→5.56%（受统率影响），持续1回合；并有15%→16.67%概率（受目标与自身兵力差影响）对敌军随机单体（优先选择后排目标）施加虚弱，持续1回合。",s:"提升自身与友军规避，概率施加虚弱",rg:60,rm:60},
+  "暗渡阴平":{t:"被动",r:100,d:"奇数回合结束时，自身受到10%当前兵力的逃兵伤害并使自身和友军兵力最低单体获得自身当前兵力5%→5.56%的伏兵，持续1回合。",s:"奇数回合自损兵力，为双人换取伏兵",rg:100,rm:100},
+  "保境安民":{t:"指挥",r:100,d:"战斗开始前2回合，自身与友军统率最低单体受到伤害时有50%概率降低10%→11.11%（受智力影响），且第3回合起，受到伤害时恢复兵力（治疗率40%→44.44%，受智力影响），治疗效果每回合最多触发4次，持续2回合。",s:"前两回合减伤，第三回合起受伤回血",rg:100,rm:100},
+  "随机应变":{t:"指挥",r:100,d:"第2回合起，每回合开始时有20%→22.22%概率对敌军武力、智力最高单体施加应变：最高属性降低10→11.11点（受自身武力和智力影响），造成伤害降低5%→5.56%（受统率影响），持续到回合结束，每回合应变效果提升8%，每个武将独立判断。",s:"逐回合概率削弱敌方核心属性与伤害",rg:100,rm:100},
+  "筹策夺锋":{t:"主动",r:60,d:"准备1回合，提升自身4%→4.44%智力，可叠加，持续2回合；并夺取敌军随机两人3%→3.33%造成伤害提升效果（受智力影响），可叠加2次，持续2回合，随后对其造成150%→166.67%谋略伤害。",s:"准备一回合夺取敌方增伤并高倍谋略输出",rg:60,rm:60},
+  "久砺成锋":{t:"指挥",r:100,d:"战斗前3回合，我军全体受到伤害后，有50%概率使我军全体获得1层砥砺：受到伤害降低2.5%→2.78%（受智力影响），可叠加10次，持续到回合结束。每回合结束时，我军全体每持有1层砥砺，连击率提升1%→1.11%（受智力影响），可叠加10次，持续到战斗结束。",s:"受伤叠砥砺减伤，回合末转全队连击率",rg:100,rm:100}
+};
+
+const SEASONS = [
+  {
+    code:'S1', name:'初始池', alias:'公测开服 · 讨董剧本', date:'2024.06', tag:'开服',
+    note:'S1 为公测开服赛季，收录开服初始橙将池（按阵营列举，部分）与初始战法池（77 个，按类型排序）。',
+    gens:[
+      ['曹操','魏'],['郭嘉','魏'],['荀彧','魏'],['夏侯渊','魏'],['张郃','魏'],['徐晃','魏'],['于禁','魏'],['程昱','魏'],['曹仁','魏'],['典韦','魏'],['许褚','魏'],
+      ['刘备','蜀'],['关羽','蜀'],['张飞','蜀'],['赵云','蜀'],['马超','蜀'],['黄忠','蜀'],['诸葛亮','蜀'],['徐庶','蜀'],['黄月英','蜀'],['周仓','蜀'],
+      ['孙权','吴'],['孙策','吴'],['孙坚','吴'],['周瑜','吴'],['太史慈','吴'],['甘宁','吴'],['吕蒙','吴'],['鲁肃','吴'],['程普','吴'],['黄盖','吴'],['大乔','吴'],['小乔','吴'],['孙尚香','吴'],['徐盛','吴'],
+      ['吕布','群'],['董卓','群'],['貂蝉','群'],['张角','群'],['张宝','群'],['张梁','群'],['华佗','群'],['蔡文姬','群'],['李儒','群'],['袁绍','群'],['颜良','群'],['文丑','群'],['华雄','群'],['邹氏','群'],['甄洛','群'],['庞德','群']
+    ],
+    tacs:["百战不殆","避其锐气","断敌粮道","狂风大作","披坚执锐","任人择势","上兵伐谋","舍生取义","文治武功","蓄势待发","铸甲销戈","趁火打劫","筹划良策","出其不意","洞若观火","风卷残云","伏兵四起","火羽","疾行侧击","坚壁清野","坚如磐石","揭竿而起","决水破敌","克敌如风","料事如神","烈火焚营","破军袭敌","破阵驰围","奇门遁甲","巧利天灾","青囊急救","清风驱疾","屈人之兵","上智为间","势如破竹","束手无策","水淹七军","威名显赫","文武双全","无难之志","五雷轰顶","一计决胜","迎敌","咏歌尝酒","运筹帷幄","斩将夺旗","战八方","指点乾坤","横征暴敛","计逐穷寇","来好息师","临危勇烈","强袭","如沐春风","如有神助","锐不可当","谈笑诛心","万夫莫当","王佐之才","忘私相助","骁勇之姿","以静制动","以战养战","勇冠三军","兵贵神速","乘虚而入","攻其不备","横扫千军","计袭粮仓","临阵突袭","乱敌方阵","奇计迭出","千里突袭","轻装驰援","铁骑横冲","夜袭","辕门射戟"]
+  },
+  {
+    code:'S2', name:'英雄觅处', alias:'兵种进阶 · 英雄话本', date:'2024.08',
+    gens:[['贾诩','魏'],['张辽','魏'],['法正','蜀'],['马云禄','蜀'],['陆逊','吴'],['田丰','群'],['陈宫','群']],
+    tacs:['摧坚克难','知人善任','三军夺气','乘间投隙','韬光养晦','奇正相生','固若金汤','胜敌益强','任人唯贤','穷追不舍']
+  },
+  {
+    code:'S3', name:'风云再起', alias:'职业精通 · 政令台', date:'2024.09',
+    gens:[['司马懿','魏'],['乐进','魏'],['庞统','蜀'],['甘夫人','蜀'],['周泰','吴'],['公孙瓒','群']],
+    tacs:['缮甲厉兵','同舟共济','金城汤池','明其虚实','烈火张天','冲锐巧变']
+  },
+  {
+    code:'S4', name:'九州鼎沸', alias:'问鼎赛季 · 九州议事', date:'2024.11',
+    gens:[['曹纯','魏'],['关银屏','蜀'],['左慈','群'],['于吉','群']],
+    tacs:['折冲御侮','洗筋伐髓','经天纬地','文韬武略']
+  },
+  {
+    code:'S5', name:'应天受命', alias:'锦囊妙计 · 观星八卦', date:'2025.01',
+    gens:[['荀攸','魏'],['姜维','蜀'],['步练师','吴']],
+    tacs:['挫锐折锋','运智铺谋','十面埋伏']
+  },
+  {
+    code:'S6', name:'群雄争锋', alias:'六方势力 · 江河凝冻', date:'2025.02',
+    gens:[['王异','魏'],['马腾','群'],['袁术','群']],
+    tacs:['空城计','步步为营','智破千军']
+  },
+  {
+    code:'S7', name:'汉祚黄天', alias:'黄巾 vs 汉室 · 封侯拜将', date:'2025.04',
+    gens:[['皇甫嵩','群'],['张宁','群'],['朱儁','群']],
+    tacs:['谋而后动','黄天惑心','断戈夺锋']
+  },
+  {
+    code:'S8', name:'隆中对', alias:'4V4 双战场 · 逐鹿风华', date:'2025.06',
+    gens:[['神韬驭势·诸葛亮','蜀'],['张春华','魏'],['张昭','吴']],
+    tacs:['惩前毖后','神略制变','万军辟易']
+  },
+  {
+    code:'S9', name:'业铸山河', alias:'南北对峙 · 演义系统', date:'2025.07',
+    gens:[['曹丕','魏'],['高顺','魏'],['凌统','吴']],
+    tacs:['潜龙在渊','御敌临前','虎步连环']
+  },
+  {
+    code:'S10', name:'南郡烽起', alias:'沙场点兵 · 阵营转换', date:'2025.09',
+    gens:[['卞夫人','魏'],['魏延','蜀']],
+    tacs:['蹈锋饮血','践墨随敌','机变无穷']
+  },
+  {
+    code:'S11', name:'四海归心', alias:'九夷讨伐 · 出将入相', date:'2025.11',
+    gens:[['孟获','群'],['祝融夫人','群']],
+    tacs:['掠阵破军','及锋而试','调和阴阳']
+  },
+  {
+    code:'S12', name:'弈定江淮', alias:'3V3 上下对抗 · 神将玩法', date:'2025.12',
+    gens:[['陆抗','吴'],['诸葛瑾','吴']],
+    tacs:['诱敌深入','风助火势','瞋目横矛']
+  },
+  {
+    code:'S13', name:'群雄讨董', alias:'南北阵营 · 战法衍义', date:'2026.02',
+    gens:[['群·孙坚','群'],['木鹿大王','群']],
+    tacs:['恩威并行','未雨绸缪']
+  },
+  {
+    code:'S14', name:'陈仓之围', alias:'抵御体系 · 幕僚', date:'2026.04',
+    gens:[['郝昭','魏'],['王双','魏']],
+    tacs:['岿然不动','睿虑合图']
+  },
+  {
+    code:'S15', name:'赤壁惊涛', alias:'二周年 · 战船水战', date:'2026.06', tag:'周年',
+    gens:[['神略冠世·周瑜','吴'],['吴国太','吴']],
+    tacs:['潜师袭远','拔刀相向']
+  },
+  {
+    code:'S16', name:'武侯遗志', alias:'天机核 · 八阵阵眼', date:'2026.07',
+    gens:[['刘禅','蜀'],['糜夫人','蜀']],
+    tacs:['乐不思蜀','暗渡阴平']
+  },
+  {
+    code:'S17', name:'二士争功', alias:'伐蜀之役', date:'2026.09',
+    gens:[['钟会','魏'],['王平','蜀']],
+    tacs:['保境安民','随机应变']
+  },
+  {
+    code:'S18', name:'乾坤弈境', alias:'水陆三阶段 · 画中弈境', date:'2026.11', tag:'当前',
+    gens:[['南华老仙','群'],['蒋钦','吴']],
+    tacs:['筹策夺锋','久砺成锋']
+  }
+];
+
+/* ---------- 渲染 ---------- */
+const timeline = document.getElementById('timeline');
+const jump = document.getElementById('jump');
+
+timeline.innerHTML = SEASONS.map(s => {
+  const isNow = s.tag === '当前';
+  const badge = `<div class="badge">${s.code}</div>`;
+  const tagHtml = s.tag && s.tag !== '当前'
+    ? `<span class="tag${s.tag === '周年' || s.tag === '开服' ? ' gold' : ''}">${s.tag}</span>` : '';
+  const genLabel = s.code === 'S1' ? '初 始 武 将' : '本 季 武 将';
+  const tacLabel = s.code === 'S1' ? '初 始 战 法' : '本 季 战 法';
+
+  const LIMIT = 24;
+  const gens = s.gens.length
+    ? `<div class="block">
+         <div class="bhead"><b>${genLabel}</b><em>${s.gens.length}</em><span class="ln"></span></div>
+         <div class="chips" id="c-${s.code}-g">
+           ${s.gens.map(([n, f], i) => `<span class="chip${i >= LIMIT ? ' extra' : ''}" data-gen="${n}" data-type="gen" data-faction="${f}" data-name="${n}" style="--c:${C[f]}">${n}<span class="fv">${f}</span></span>`).join('')}
+         </div>
+         ${s.gens.length > LIMIT ? `<button class="more-btn" data-c="c-${s.code}-g">展开全部 ${s.gens.length} 位 ⌄</button>` : ''}
+       </div>` : '';
+
+  const tacs = s.tacs.length
+    ? `<div class="block">
+         <div class="bhead"><b>${tacLabel}</b><em>${s.tacs.length}</em><span class="ln"></span></div>
+         <div class="chips" id="c-${s.code}-t">
+           ${s.tacs.map((n, i) => {
+             const t = (TAC_DB[n] && TAC_DB[n].t) || '';
+             const tc = TYPE_COLOR[t] || '#8d8477';
+             return `<span class="chip tactic${i >= LIMIT ? ' extra' : ''}" data-tac="${n}" data-type="tac" data-faction="" data-name="${n}">${t ? `<i class="tlabel" style="--tc:${tc}">${t}</i>` : ''}${n}</span>`;
+           }).join('')}
+         </div>
+         ${s.tacs.length > LIMIT ? `<button class="more-btn" data-c="c-${s.code}-t">展开全部 ${s.tacs.length} 个 ⌄</button>` : ''}
+       </div>` : '';
+
+  return `<section class="season${isNow ? ' now' : ''}" id="${s.code}">
+    ${badge}
+    <div class="card">
+      <div class="chead">
+        <h4>${s.name}</h4>
+        ${tagHtml}
+        <span class="alias">${s.alias}</span>
+        <span class="date">${s.date}</span>
+      </div>
+      ${s.note ? `<p class="note">${s.note}</p>` : ''}
+      ${gens}
+      ${tacs}
+    </div>
+  </section>`;
+}).join('');
+
+jump.innerHTML = SEASONS.map(s => `<a href="#${s.code}">${s.code}</a>`).join('');
+
+/* ---------- 图表 ---------- */
+const chartData = SEASONS.filter(s => s.code !== 'S1').map(s => ({
+  code: s.code, g: s.gens.length, t: s.tacs.length
+}));
+const maxTotal = Math.max(...chartData.map(d => d.g + d.t));
+document.getElementById('chart').innerHTML = chartData.map(d => {
+  const total = d.g + d.t;
+  const w = (total / maxTotal * 100).toFixed(1);
+  return `<div class="crow">
+    <span class="clabel">${d.code}</span>
+    <div class="ctrack" style="width:${w}%">
+      <i class="cgen" style="width:${(d.g / total * 100).toFixed(1)}%"></i>
+      <i class="ctac" style="width:${(d.t / total * 100).toFixed(1)}%"></i>
+    </div>
+    <span class="cnum">${d.g}·${d.t}</span>
+  </div>`;
+}).join('');
+
+/* ---------- 筛选 ---------- */
+let query = '';
+let faction = 'all';
+
+function apply() {
+  const q = query.trim();
+  document.querySelectorAll('.season').forEach(card => {
+    const gens = card.querySelectorAll('.chip[data-type="gen"]');
+    const hasFaction = faction === 'all' || Array.from(gens).some(c => c.dataset.faction === faction);
+    let visible = 0;
+    card.querySelectorAll('.chip').forEach(chip => {
+      const isGen = chip.dataset.type === 'gen';
+      const f = chip.dataset.faction;
+      const name = chip.dataset.name;
+      let show = true;
+      if (!hasFaction) show = false;
+      else if (faction !== 'all' && isGen && f !== faction) show = false;
+      if (q && !name.includes(q)) show = false;
+      chip.classList.toggle('hidden', !show);
+      chip.classList.toggle('hit', !!q && show && name.includes(q));
+      if (show) visible++;
+    });
+    card.querySelectorAll('.block').forEach(block => {
+      const chips = Array.from(block.querySelectorAll('.chip'));
+      const on = chips.filter(c => !c.classList.contains('hidden')).length;
+      const em = block.querySelector('em');
+      if (em) em.textContent = on;
+      block.classList.toggle('hidden', on === 0);
+    });
+    card.classList.toggle('hidden', visible === 0);
+  });
+
+  document.querySelector('.chart-sec').style.display = q ? 'none' : '';
+  // 搜索时临时展开被折叠的条目，否则会搜不到后半段
+  document.querySelectorAll('.chips').forEach(c => c.classList.toggle('expanded', !!q));
+
+  const shown = document.querySelectorAll('.season:not(.hidden)').length;
+  let empty = document.querySelector('.empty');
+  if (shown === 0) {
+    if (!empty) {
+      empty = document.createElement('div');
+      empty.className = 'empty';
+      empty.textContent = '未有匹配的武将与战法，换个关键词试试。';
+      timeline.appendChild(empty);
+    }
+  } else if (empty) {
+    empty.remove();
+  }
+}
+
+document.getElementById('q').addEventListener('input', e => {
+  query = e.target.value;
+  apply();
+});
+
+document.getElementById('filters').addEventListener('click', e => {
+  const btn = e.target.closest('.fbtn');
+  if (!btn) return;
+  document.querySelectorAll('.fbtn').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+  faction = btn.dataset.f;
+  apply();
+});
+
+/* ---------- 回顶 ---------- */
+const totop = document.getElementById('totop');
+window.addEventListener('scroll', () => {
+  totop.classList.toggle('show', window.scrollY > 600);
+}, { passive: true });
+totop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+/* ---------- 详情弹层 ---------- */
+const modal = document.getElementById('modal');
+const mbox = document.getElementById('mbox');
+
+const flatGens = [];
+SEASONS.forEach(s => s.gens.forEach(([n, f]) => flatGens.push({ name: n, faction: f, code: s.code, season: s.name })));
+const flatTacs = [];
+SEASONS.forEach(s => s.tacs.forEach(n => flatTacs.push({ name: n, code: s.code, season: s.name })));
+
+/* 养成规则
+   武将：每 10 级（10/20/30/40/50）+10 自由属性点；每 1 红 +10 自由属性点
+   品阶：每 1 品，造成伤害 +1%、受到伤害 −1%，并令自带战法 +1 红
+   战法：1—10 级，描述中的「A→B」按等级线性插值；每 1 红效果 +3% */
+const RED_RATE = 0.03;
+const PIN_RATE = 0.01;
+
+let curIdx = -1;
+let curKind = 'gen';
+let GS = null;
+let TS = null;
+
+function openModal(html) {
+  mbox.innerHTML = html;
+  modal.classList.add('open');
+  modal.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+  mbox.scrollTop = 0;
+  const b = mbox.querySelector('.mbody');
+  if (b) b.scrollTop = 0;
+}
+function closeModal() {
+  stopHold();
+  modal.classList.remove('open');
+  modal.setAttribute('aria-hidden', 'true');
+  document.body.style.overflow = '';
+}
+
+function step(dir) {
+  if (curKind === 'gen') {
+    const i = curIdx + dir;
+    if (i < 0 || i >= flatGens.length) return;
+    openGen(i);
+  } else {
+    const i = curIdx + dir;
+    if (i < 0 || i >= flatTacs.length) return;
+    openTac(i);
+  }
+}
+
+modal.addEventListener('click', e => {
+  if (e.target.closest('[data-close]') || e.target.closest('.mclose')) closeModal();
+  if (e.target.closest('#mp')) step(-1);
+  if (e.target.closest('#mn')) step(1);
+});
+
+document.addEventListener('keydown', e => {
+  if (!modal.classList.contains('open')) return;
+  if (e.key === 'Escape') { closeModal(); return; }
+  if (e.target && e.target.tagName === 'INPUT') return;
+  if (e.key === 'ArrowLeft') step(-1);
+  if (e.key === 'ArrowRight') step(1);
+});
+
+/* ---------- 数值 ---------- */
+function fmtNum(v) {
+  const r = Math.round(v * 10) / 10;
+  return Number.isInteger(r) ? String(r) : r.toFixed(1);
+}
+
+/* 把描述里「1级→10级」的区间按当前等级插值，再乘红度系数 */
+function scaleDesc(desc, lv, red) {
+  if (!desc) return '';
+  const t = Math.max(0, Math.min(1, (lv - 1) / 9));
+  const k = 1 + RED_RATE * red;
+  let out = String(desc);
+
+  // 百分比区间：兼容半角/全角百分号，以及 → - — – － 和误写的「一」
+  out = out.replace(/(\d+(?:\.\d+)?)\s*[%％]\s*(?:→|->|—|–|－|-|一)\s*(\d+(?:\.\d+)?)\s*[%％]/g,
+    (m, a, b) => {
+      const v1 = +a, v2 = +b;
+      return fmtNum((v1 + (v2 - v1) * t) * k) + '%';
+    });
+
+  // 属性点/数值区间：后面紧跟「点」或属性名才算，避免误伤「1-2人」「3-5回合」
+  out = out.replace(/(\d+(?:\.\d+)?)\s*(?:→|->|—|–|－|-|一)\s*(\d+(?:\.\d+)?)(?=\s*(?:点|武力|智力|统率|先攻))/g,
+    (m, a, b) => {
+      const v1 = +a, v2 = +b;
+      return fmtNum((v1 + (v2 - v1) * t) * k);
+    });
+
+  return out.replace(/％/g, '%');
+}
+
+function freePts(lv, red) { return Math.floor(lv / 10) * 10 + red * 10; }
+function usedPts() { return GS ? GS.alloc.reduce((a, b) => a + b, 0) : 0; }
+
+/* 发动率：1 级 → 10 级线性提升，再乘红度/品阶系数，上限 100% */
+function rateAt(rg, rm, lv, red) {
+  if (rg == null) return null;
+  const lo = rg;
+  const hi = (rm == null ? rg : rm);
+  const t = Math.max(0, Math.min(1, (lv - 1) / 9));
+  let v = lo + (hi - lo) * t;
+  v = v * (1 + RED_RATE * red);
+  return Math.min(100, Math.round(v * 10) / 10);
+}
+
+function setPct(el, min, max) {
+  const v = +el.value;
+  el.style.setProperty('--pct', ((v - min) / (max - min) * 100) + '%');
+}
+
+/* ---------- 武将 ---------- */
+function buildAttrs(d) {
+  const box = document.getElementById('attrs');
+  if (!box) return;
+  box.innerHTML = ATTR.map((a, i) => `<div class="attr">
+      <span class="an">${a.n}<em>+${d.g[i].toFixed(2)}</em></span>
+      <span class="av" style="color:${a.c}"><b>0</b><u></u></span>
+      <div class="abar"><i style="background:${a.c};width:2%"></i></div>
+      <div class="stp">
+        <button data-a="${i}" data-d="-1" aria-label="减少${a.n}">−</button>
+        <button data-a="${i}" data-d="1" aria-label="增加${a.n}">+</button>
+      </div>
+    </div>`).join('');
+}
+
+/* 只更新数值与按钮状态，不重建 DOM —— 长按时按钮节点保持稳定 */
+function updateAttrs(d) {
+  const base = d.b.map((v, i) => Math.round(v + d.g[i] * (GS.lv - 1)));
+  const total = freePts(GS.lv, GS.red);
+  const used = usedPts();
+  const left = total - used;
+
+  document.querySelectorAll('#attrs .attr').forEach((row, i) => {
+    const val = base[i] + GS.alloc[i];
+    const b = row.querySelector('.av b');
+    if (b) b.textContent = val;
+    const u = row.querySelector('.av u');
+    if (u) u.textContent = GS.alloc[i] ? '+' + GS.alloc[i] : '';
+    const bar = row.querySelector('.abar i');
+    if (bar) bar.style.width = Math.max(2, Math.min(100, val / 300 * 100)) + '%';
+    const bs = row.querySelectorAll('.stp button');
+    if (bs[0]) bs[0].disabled = GS.alloc[i] <= 0;
+    if (bs[1]) bs[1].disabled = left <= 0;
+  });
+
+  return { total, used, left };
+}
+
+/* 降低等级/红度后，若已分配点数超出上限，从后往前回收 */
+function clampAlloc() {
+  let over = usedPts() - freePts(GS.lv, GS.red);
+  for (let i = GS.alloc.length - 1; i >= 0 && over > 0; i--) {
+    const cut = Math.min(GS.alloc[i], over);
+    GS.alloc[i] -= cut;
+    over -= cut;
+  }
+}
+
+function paintGen() {
+  const d = GEN_DB[flatGens[curIdx].name];
+  if (!d || !d.b || !d.g) return;
+  clampAlloc();
+  const r = updateAttrs(d);
+  const l = document.getElementById('ptLeft');
+  if (l) l.textContent = r.left;
+  const info = document.getElementById('ptInfo');
+  if (info) info.textContent = `共 ${r.total} 点 · 已用 ${r.used}`;
+  const pl = document.getElementById('pinLine');
+  if (pl) pl.innerHTML = `造成伤害 <b>+${GS.pin}%</b> · 受到伤害 <b>−${GS.pin}%</b>`;
+  const sr = document.getElementById('skRed');
+  if (sr) sr.textContent = GS.pin;
+  const sd = document.getElementById('skDesc');
+  if (sd) sd.textContent = scaleDesc(d.sd, GS.skLv, GS.pin);
+  const srt = document.getElementById('skRate');
+  if (srt) {
+    const v = rateAt(d.rg, d.rm, GS.skLv, GS.pin);
+    srt.textContent = v == null ? '—' : v + '%';
+  }
+  const skg = document.getElementById('skGrow');
+  if (skg) skg.style.display = GS.skLv === 1 ? 'none' : '';
+}
+
+function segHtml(k, val) {
+  let h = '';
+  for (let i = 0; i <= 5; i++) h += `<button data-v="${i}" class="${i === val ? 'on' : ''}">${i}</button>`;
+  return h;
+}
+
+function openGen(idx) {
+  stopHold();
+  curKind = 'gen';
+  curIdx = idx;
+  GS = { lv: 50, red: 0, pin: 0, alloc: [0, 0, 0, 0], skLv: 10 };
+
+  const g = flatGens[idx];
+  const d = GEN_DB[g.name] || {};
+  const full = d.b && d.g && d.b.every(v => v != null) && d.g.every(v => v != null);
+  const st = d.st || '';
+  const stc = TYPE_COLOR[st] || '#8d8477';
+
+  const body = full
+    ? `<div class="lvhead">
+         <span class="lvn">等级</span>
+         <span class="lvnow" id="lvnow">50</span>
+         <span class="lvunit">级</span>
+         <span class="lvrange">Lv.5 — Lv.50</span>
+       </div>
+       <input type="range" id="lv" min="5" max="50" step="1" value="50" style="--pct:100%">
+
+       <div class="ctrl">
+         <span class="cl">红度</span>
+         <div class="seg" data-k="red" id="segRed">${segHtml('red', 0)}</div>
+         <span class="cv" id="cvRed">0 红</span>
+       </div>
+       <div class="ctrl">
+         <span class="cl">品阶</span>
+         <div class="seg gold" data-k="pin" id="segPin">${segHtml('pin', 0)}</div>
+         <span class="cv" id="cvPin">0 品</span>
+       </div>
+
+       <div class="ptbar">
+         <span class="ptl">可分配</span>
+         <b id="ptLeft">50</b>
+         <span class="pts" id="ptInfo">共 50 点 · 已用 0</span>
+       </div>
+       <div class="attrs" id="attrs"></div>
+       <div class="pinline">品阶加成　<span id="pinLine">造成伤害 <b>+0%</b> · 受到伤害 <b>−0%</b></span></div>`
+    : `<div class="nodata">该武将的四维面板暂未收录，下方仍可查看自带战法。</div>`;
+
+  const skill = d.s
+    ? `<div class="msec-title">自 带 战 法</div>
+       <div class="skillbox" style="border-left-color:${stc}">
+         <div class="sh">
+           ${st ? `<span class="tlabel" style="--tc:${stc}">${st}</span>` : ''}
+           <b>${d.s}</b>
+           <span class="skmeta">Lv.<em id="skLvNow">10</em> · <em id="skRed">0</em>红</span>
+         </div>
+         <div class="rateline">发动率 <b id="skRate">${rateAt(d.rg, d.rm, 10, 0) == null ? '—' : rateAt(d.rg, d.rm, 10, 0) + '%'}</b>${(d.rm != null && d.rg != null && d.rm !== d.rg) ? `<i class="rgrow" id="skGrow">1级 ${d.rg}%</i>` : ''}</div>
+         <input type="range" id="skLv" class="mini" min="1" max="10" step="1" value="10" style="--pct:100%">
+         <div class="sd" id="skDesc">${scaleDesc(d.sd, 10, 0) || '战法效果描述暂未收录。'}</div>
+       </div>`
+    : `<div class="msec-title">自 带 战 法</div>
+       <div class="nodata">自带战法资料暂未收录。</div>`;
+
+  openModal(`
+    <div class="mhead">
+      <div class="nm">${g.name}</div>
+      <div class="meta">
+        <span class="fc" style="--c:${C[g.faction] || '#8d8477'}">${g.faction}</span>
+        ${d.a ? `<span>${d.a}</span>` : ''}
+        <span>${g.code} · ${g.season}</span>
+      </div>
+      <button class="mclose" aria-label="关闭">×</button>
+    </div>
+    <div class="mbody">
+      ${body}
+      ${skill}
+    </div>
+    <div class="mfoot">
+      <span>等级 / 红度 / 品阶可调，属性与战法数值实时重算</span>
+      <div class="navbtns">
+        <button id="mp" ${idx === 0 ? 'disabled' : ''}>‹ 上一位</button>
+        <button id="mn" ${idx === flatGens.length - 1 ? 'disabled' : ''}>下一位 ›</button>
+      </div>
+    </div>
+  `);
+
+  if (full) { buildAttrs(d); paintGen(); }
+}
+
+/* ---------- 战法 ---------- */
+function paintTac() {
+  const t = flatTacs[curIdx];
+  const d = TAC_DB[t.name] || {};
+  const desc = document.getElementById('tDesc');
+  if (desc) desc.textContent = scaleDesc(d.d, TS.lv, TS.red) || '战法效果描述暂未收录。';
+  const tr = document.getElementById('tRate');
+  if (tr) {
+    const v = rateAt(d.rg, d.rm, TS.lv, TS.red);
+    const shown = v == null ? (d.r == null ? '—' : d.r) : v;
+    tr.textContent = '发动率 ' + shown + '%';
+  }
+  const tg = document.getElementById('tGrow');
+  if (tg) tg.style.display = TS.lv === 1 ? 'none' : '';
+}
+
+function openTac(idx) {
+  stopHold();
+  curKind = 'tac';
+  curIdx = idx;
+  TS = { lv: 10, red: 0 };
+
+  const t = flatTacs[idx];
+  const d = TAC_DB[t.name] || {};
+  const ty = d.t || '';
+  const tc = TYPE_COLOR[ty] || '#8d8477';
+
+  openModal(`
+    <div class="mhead">
+      <div class="nm">${t.name}</div>
+      <div class="meta">
+        ${ty ? `<span class="fc" style="--c:${tc}">${ty}战法</span>` : '<span class="fc">战法</span>'}
+        <span id="tRate">发动率 ${rateAt(d.rg, d.rm, 10, 0) ?? d.r ?? '—'}%</span>
+        ${(d.rm != null && d.rg != null && d.rm !== d.rg) ? `<span id="tGrow">1级 ${d.rg}%</span>` : ''}
+        <span>${t.code} · ${t.season}</span>
+      </div>
+      <button class="mclose" aria-label="关闭">×</button>
+    </div>
+    <div class="mbody">
+      <div class="lvhead">
+        <span class="lvn">等级</span>
+        <span class="lvnow" id="tlvnow">10</span>
+        <span class="lvunit">级</span>
+        <span class="lvrange">Lv.1 — Lv.10</span>
+      </div>
+      <input type="range" id="tlv" min="1" max="10" step="1" value="10" style="--pct:100%">
+
+      <div class="ctrl">
+        <span class="cl">红度</span>
+        <div class="seg" data-k="tred" id="segTRed">${segHtml('tred', 0)}</div>
+        <span class="cv" id="cvTRed">0 红</span>
+      </div>
+
+      <div class="skillbox" style="border-left-color:${tc};margin-top:6px">
+        <div class="sh">
+          ${ty ? `<span class="tlabel" style="--tc:${tc}">${ty}</span>` : ''}
+          <b>效果</b>
+        </div>
+        <div class="sd" id="tDesc">${scaleDesc(d.d, 10, 0) || '战法效果描述暂未收录。'}</div>
+      </div>
+
+      ${d.s ? `<div class="msec-title">一 句 话 定 位</div><div class="sd" style="font-size:13px;color:var(--ink2);line-height:1.95">${d.s}</div>` : ''}
+
+      <div class="tipbox">描述中的「A→B」为 1 级到 10 级的区间，随等级线性提升；每 1 红使战法效果数值额外提升约 3%，满红 +15%。</div>
+    </div>
+    <div class="mfoot">
+      <span>战法类型：指挥 / 主动 / 被动 / 追击</span>
+      <div class="navbtns">
+        <button id="mp" ${idx === 0 ? 'disabled' : ''}>‹ 上一个</button>
+        <button id="mn" ${idx === flatTacs.length - 1 ? 'disabled' : ''}>下一个 ›</button>
+      </div>
+    </div>
+  `);
+}
+
+/* ---------- 弹层内交互（事件委托，只绑一次） ---------- */
+mbox.addEventListener('click', e => {
+  const btn = e.target.closest('button[data-v]');
+  if (btn) {
+    const seg = btn.closest('.seg');
+    if (!seg) return;
+    const k = seg.dataset.k;
+    const v = +btn.dataset.v;
+    if (k === 'red') {
+      GS.red = v;
+      seg.querySelectorAll('button').forEach(b => b.classList.toggle('on', +b.dataset.v === v));
+      document.getElementById('cvRed').textContent = v + ' 红';
+      paintGen();
+    } else if (k === 'pin') {
+      GS.pin = v;
+      seg.querySelectorAll('button').forEach(b => b.classList.toggle('on', +b.dataset.v === v));
+      document.getElementById('cvPin').textContent = v + ' 品';
+      paintGen();
+    } else if (k === 'tred') {
+      TS.red = v;
+      seg.querySelectorAll('button').forEach(b => b.classList.toggle('on', +b.dataset.v === v));
+      document.getElementById('cvTRed').textContent = v + ' 红';
+      paintTac();
+    }
+    return;
+  }
+
+  // 分配点数已由 pointerdown + 长按逻辑处理，这里跳过避免重复 +1
+  if (e.target.closest('button[data-a]')) return;
+});
+
+/* ---------- 点数分配：长按连续加减，越按越快 ---------- */
+let HOLD = null;
+
+function applyPt(i, dir) {
+  const total = freePts(GS.lv, GS.red);
+  if (dir > 0 && usedPts() >= total) return false;
+  if (dir < 0 && GS.alloc[i] <= 0) return false;
+  GS.alloc[i] += dir;
+  return true;
+}
+
+function stopHold() {
+  if (HOLD) {
+    HOLD.dead = true;
+    clearTimeout(HOLD.timer);
+    HOLD = null;
+  }
+}
+
+function startHold(btn) {
+  const i = +btn.dataset.a;
+  const dir = +btn.dataset.d;
+  stopHold();
+  if (!applyPt(i, dir)) return;
+  paintGen();
+
+  const t0 = performance.now();
+  HOLD = { i, dir, timer: null, dead: false };
+
+  const tick = () => {
+    if (!HOLD || HOLD.dead) return;
+    if (!applyPt(HOLD.i, HOLD.dir)) { paintGen(); stopHold(); return; }
+    paintGen();
+    const elapsed = performance.now() - t0;
+    // 按住 350ms 后开始连发，间隔由 100ms 逐步递减到 16ms
+    const delay = Math.max(16, 100 - Math.max(0, elapsed - 350) / 16);
+    HOLD.timer = setTimeout(tick, delay);
+  };
+  HOLD.timer = setTimeout(tick, 350);
+}
+
+mbox.addEventListener('pointerdown', e => {
+  const btn = e.target.closest('.stp button');
+  if (!btn || btn.disabled) return;
+  e.preventDefault();
+  try { btn.setPointerCapture(e.pointerId); } catch (_) {}
+  startHold(btn);
+});
+
+['pointerup', 'pointercancel'].forEach(ev =>
+  document.addEventListener(ev, stopHold, true)
+);
+window.addEventListener('blur', stopHold);
+document.addEventListener('visibilitychange', () => { if (document.hidden) stopHold(); });
+
+mbox.addEventListener('input', e => {
+  const id = e.target.id;
+  if (id === 'lv') {
+    GS.lv = +e.target.value;
+    setPct(e.target, 5, 50);
+    document.getElementById('lvnow').textContent = GS.lv;
+    paintGen();
+  } else if (id === 'skLv') {
+    GS.skLv = +e.target.value;
+    setPct(e.target, 1, 10);
+    document.getElementById('skLvNow').textContent = GS.skLv;
+    paintGen();
+  } else if (id === 'tlv') {
+    TS.lv = +e.target.value;
+    setPct(e.target, 1, 10);
+    document.getElementById('tlvnow').textContent = TS.lv;
+    paintTac();
+  }
+});
+
+timeline.addEventListener('click', e => {
+  const mb = e.target.closest('.more-btn');
+  if (mb) {
+    const c = document.getElementById(mb.dataset.c);
+    if (c) c.classList.add('expanded');
+    return;
+  }
+  const gc = e.target.closest('[data-gen]');
+  if (gc) {
+    const i = flatGens.findIndex(x => x.name === gc.dataset.gen);
+    if (i >= 0) openGen(i);
+    return;
+  }
+  const tc2 = e.target.closest('[data-tac]');
+  if (tc2) {
+    const i = flatTacs.findIndex(x => x.name === tc2.dataset.tac);
+    if (i >= 0) openTac(i);
+  }
+});
+</script>
+</body>
+</html>
